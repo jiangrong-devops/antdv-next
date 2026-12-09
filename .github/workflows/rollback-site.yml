@@ -1,0 +1,53 @@
+name: rollback-site
+
+# Point a docs server back at an earlier release that deploy-site left on it.
+# Without `release`, goes back one release from the live one.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Server (GitHub Environment) to roll back
+        type: environment
+        required: true
+      release:
+        description: Release directory to serve (empty = the one before the live release)
+        type: string
+        required: false
+
+concurrency:
+  group: deploy-site-main
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    if: github.repository == 'antdv-next/antdv-next'
+
+    environment: ${{ inputs.environment }}
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    # The server's settings, read by aibayanyu20/deploy-1panel when its
+    # matching input is empty.
+    env:
+      DEPLOY_TARGET: ${{ inputs.environment }}
+      ONEPANEL_BASE_URL: ${{ secrets.ONEPANEL_BASE_URL }}
+      ONEPANEL_API_KEY: ${{ secrets.ONEPANEL_API_KEY }}
+      ONEPANEL_KEY_ID: ${{ secrets.ONEPANEL_KEY_ID }}
+      ONEPANEL_SITE: ${{ vars.ONEPANEL_SITE }}
+      ONEPANEL_VERIFY_URL: ${{ vars.ONEPANEL_VERIFY_URL }}
+      ONEPANEL_SIGNATURE: ${{ vars.ONEPANEL_SIGNATURE }}
+
+    steps:
+      - name: List releases
+        uses: aibayanyu20/deploy-1panel@v1
+        with:
+          command: list
+
+      - name: Roll back
+        uses: aibayanyu20/deploy-1panel@v1
+        with:
+          command: rollback
+          to: ${{ inputs.release }}
