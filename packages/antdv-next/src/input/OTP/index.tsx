@@ -1,12 +1,12 @@
 import type { CSSProperties, HTMLAttributes, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../../_util/hooks'
 import type { InputStatus } from '../../_util/statusUtils'
-import type { VueNode } from '../../_util/type'
+import type { EmitsMap, VueNode } from '../../_util/type'
 import type { ComponentBaseProps, Variant } from '../../config-provider/context'
 import type { SizeType } from '../../config-provider/SizeContext'
 import type { InputRef } from '../Input'
 import { clsx } from '@v-c/util'
-import { computed, defineComponent, shallowRef, watch } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../../_util/hooks'
 import { isRenderable } from '../../_util/is'
 import { getMergedStatus } from '../../_util/statusUtils'
@@ -60,12 +60,12 @@ export interface OTPProps extends ComponentBaseProps,
   styles?: OTPStylesType
 }
 
-export interface OTPEmits {
+export type OTPEmits = EmitsMap<{
   'change': (value: string) => void
   'input': (cells: string[]) => void
   'update:value': (value: string) => void
   'focus': (ev: FocusEvent) => void
-}
+}>
 export interface OTPEmitsProps {
   onChange?: OTPEmits['change']
   onFocus?: OTPEmits['focus']
@@ -234,6 +234,7 @@ const OTP = defineComponent<
     }
 
     return () => {
+      const rawProps = toRaw(props)
       const { className, style, restAttrs: rootAttrs } = getAttrStyleAndClass(attrs)
       // `aria-invalid` is not supported on `role="group"`, so it is set on each cell instead
       const { 'aria-invalid': ariaInvalid, ...restAttrs } = rootAttrs as Record<string, any>
@@ -250,7 +251,7 @@ const OTP = defineComponent<
             className,
             prefixCls.value,
             cssVarCls.value,
-            props.rootClass,
+            rawProps.rootClass,
             contextClassName.value,
             hashId.value,
             {

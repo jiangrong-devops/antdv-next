@@ -3,6 +3,7 @@ import type { AlignType } from '@v-c/trigger'
 import type { App, CSSProperties, SlotsType, VNode, VNodeChild } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { AdjustOverflow } from '../_util/placements'
+import type { EmitsMap } from '../_util/type'
 import type { ComponentBaseProps } from '../config-provider/context'
 import type { MenuEmits, MenuProps, MenuSlots } from '../menu'
 import { LeftOutlined, RightOutlined } from '@antdv-next/icons'
@@ -10,7 +11,7 @@ import VcDropdown from '@v-c/dropdown'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit'
-import { computed, createVNode, defineComponent, isVNode, shallowRef, watch } from 'vue'
+import { computed, createVNode, defineComponent, isVNode, shallowRef, toRaw, watch } from 'vue'
 import { useMergeSemantic, useSemanticRootStyle, useToArr, useToProps, useZIndex } from '../_util/hooks'
 import getPlacements from '../_util/placements'
 import genPurePanel from '../_util/PurePanel.tsx'
@@ -106,11 +107,11 @@ export interface DropdownProps extends ComponentBaseProps,
   autoAdjustOverflow?: boolean | AdjustOverflow
 }
 
-export interface DropdownEmits {
+export type DropdownEmits = EmitsMap<{
   'update:open': (open: boolean) => void
   'openChange': (open: boolean, info: { source: 'trigger' | 'menu' }) => void
   'menuClick': MenuEmits['click']
-}
+}>
 export interface DropdownEmitsProps {
   'onUpdate:open'?: DropdownEmits['update:open']
   onOpenChange?: DropdownEmits['openChange']
@@ -256,6 +257,7 @@ const Dropdown = defineComponent<
     })
 
     return () => {
+      const rawProps = toRaw(props)
       const children = filterEmpty(slots?.default?.())
       const firstChild = children[0]
       const child = children.length === 1 && isVNode(firstChild) && typeof firstChild.type !== 'symbol' ? firstChild : <span>{children}</span>
@@ -268,7 +270,7 @@ const Dropdown = defineComponent<
         getPopupContainer,
         rootClass,
         destroyOnHidden,
-      } = props
+      } = rawProps
       const mergedPopupRender = slots?.popupRender ?? popupRender
 
       const popupTrigger = createVNode(child, {
@@ -278,7 +280,7 @@ const Dropdown = defineComponent<
             [`${prefixCls.value}-rtl`]: direction.value === 'rtl',
           },
         ),
-        disabled: child?.props?.disabled ?? props?.disabled,
+        disabled: child?.props?.disabled ?? rawProps?.disabled,
       })
 
       const renderOverlay = () => {
@@ -335,8 +337,9 @@ const Dropdown = defineComponent<
                 <span class={`${prefixCls.value}-menu-submenu-arrow`}>
                   {direction.value === 'rtl'
                     ? (
-                        <LeftOutlined class={`${prefixCls.value}-menu-submenu-arrow-icon`}></LeftOutlined>)
-                    : <RightOutlined class={`${prefixCls.value}-menu-submenu-arrow-icon`}></RightOutlined>}
+                        <LeftOutlined class={`${prefixCls.value}-menu-submenu-arrow-icon`} />
+                      )
+                    : <RightOutlined class={`${prefixCls.value}-menu-submenu-arrow-icon`} />}
                 </span>
               ),
               mode: 'vertical',
@@ -373,7 +376,7 @@ const Dropdown = defineComponent<
         <VcDropdown
           alignPoint={alignPoint.value}
           {...attrs}
-          {...omit(props, ['rootClass']) as any}
+          {...omit(rawProps, ['rootClass']) as any}
           mouseEnterDelay={mouseEnterDelay}
           mouseLeaveDelay={mouseLeaveDelay}
           open={mergedOpen.value}

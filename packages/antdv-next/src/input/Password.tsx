@@ -1,10 +1,10 @@
 import type { SlotsType } from 'vue'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { InputEmits as BaseInputEmits, InputProps as BaseInputProps, InputRef } from './Input'
 import { EyeInvisibleOutlined, EyeOutlined } from '@antdv-next/icons'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef, watch } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, watch } from 'vue'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools'
 import { useComponentBaseConfig } from '../config-provider/context'
 import { useDisabledContext } from '../config-provider/DisabledContext.tsx'
@@ -28,9 +28,9 @@ export interface PasswordProps extends Omit<BaseInputProps, 'type'>,
   iconVisible?: boolean
 }
 
-export interface PasswordEmits extends BaseInputEmits {
+export type PasswordEmits = EmitsMap<BaseInputEmits & {
   'update:iconVisible': (visible: boolean) => void
-}
+}>
 export interface PasswordEmitsProps {
   'onUpdate:iconVisible'?: PasswordEmits['update:iconVisible']
 }
@@ -181,7 +181,8 @@ const InternalPassword = defineComponent<
     })
 
     return () => {
-      const restInputProps = omit(props, ['iconRender', 'visibilityToggle', 'action', 'suffix', 'inputPrefixCls', 'rootClass', 'prefixCls', 'iconVisible'])
+      const rawProps = toRaw(props)
+      const restInputProps = omit(rawProps, ['iconRender', 'visibilityToggle', 'action', 'suffix', 'inputPrefixCls', 'rootClass', 'prefixCls', 'iconVisible'])
       const suffixSlot = getSlotPropsFnRun(slots, props, 'suffix')
       const visibilityIcon = getIcon()
       const mergedSuffix = visibilityToggle.value && visibilityIcon
@@ -203,7 +204,7 @@ const InternalPassword = defineComponent<
           suffix={mergedSuffix}
           disabled={mergedDisabled.value}
           variant={mergedVariant.value}
-          rootClass={clsx(passwordPrefixCls.value, props.rootClass, { [`${passwordPrefixCls.value}-${props.size}`]: props.size })}
+          rootClass={clsx(passwordPrefixCls.value, rawProps.rootClass, { [`${passwordPrefixCls.value}-${rawProps.size}`]: rawProps.size })}
           onChange={handleChange}
           onFocus={handleFocus}
           onBlur={handleBlur}

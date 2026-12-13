@@ -1,12 +1,13 @@
 import type { BasicDataNode, DataNode, EventDataNode, Key } from '@v-c/tree'
 import type { EmitFn, PublicProps, SlotsType } from 'vue'
+import type { EmitsMap } from '../_util/type.ts'
 import type { AntdTreeNodeAttribute, TreeEmits, TreeProps, TreeSlots } from './Tree.tsx'
 import { FileOutlined, FolderOpenOutlined, FolderOutlined } from '@antdv-next/icons'
 import { conductExpandParent, convertDataToEntities, convertTreeToData } from '@v-c/tree'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef, watch } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass } from '../_util/hooks'
 import { useComponentBaseConfig } from '../config-provider/context.ts'
 import Tree from './Tree.tsx'
@@ -21,9 +22,9 @@ export interface DirectoryTreeProps<T extends BasicDataNode = DataNode> extends 
   expandAction?: ExpandAction
 }
 
-export interface DirectoryTreeEmits<T extends BasicDataNode = DataNode> extends TreeEmits<T> {
+export type DirectoryTreeEmits<T extends BasicDataNode = DataNode> = EmitsMap<TreeEmits<T> & {
 
-}
+}>
 export type DirectoryTreeEmitsProps<T extends BasicDataNode = DataNode> = {
   [K in keyof DirectoryTreeEmits<T> as `on${Capitalize<string & K>}`]?: DirectoryTreeEmits<T>[K]
 }
@@ -217,11 +218,12 @@ const DirectoryTree = defineComponent<
       },
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         showIcon = true,
         expandAction = 'click',
         ...otherProps
-      } = props
+      } = rawProps
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
 
       const connectClassName = clsx(
@@ -300,8 +302,8 @@ const DirectoryTree = defineComponent<
           {...restAttrs}
           {...omit(otherProps, ['prefixCls', 'defaultExpandAll'])}
           {...onAttrs as any}
-          icon={props?.icon ?? getIcon}
-          blockNode={props?.blockNode ?? true}
+          icon={rawProps?.icon ?? getIcon}
+          blockNode={rawProps?.blockNode ?? true}
           showIcon={showIcon}
           expandAction={expandAction}
           prefixCls={prefixCls.value}

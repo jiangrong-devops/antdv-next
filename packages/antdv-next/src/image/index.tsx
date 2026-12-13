@@ -1,12 +1,12 @@
 import type { ImageProps as VcImageProps } from '@v-c/image'
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { MaskType, SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { PreviewGroupProps } from './PreviewGroup'
 import VcImage from '@v-c/image'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, ref } from 'vue'
+import { computed, defineComponent, ref, toRaw } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools'
 import { devUseWarning, isDev } from '../_util/warning'
@@ -112,10 +112,10 @@ export interface ImageProps extends Omit<
   rootClass?: string
 }
 
-export interface ImageEmits {
+export type ImageEmits = EmitsMap<{
   error: NonNullable<VcImageProps['onError']>
   click: NonNullable<VcImageProps['onClick']>
-}
+}>
 export interface ImageEmitsProps {
   onError?: ImageEmits['error']
   onClick?: ImageEmits['click']
@@ -245,7 +245,7 @@ const Image = defineComponent<
       const mergedClassName = clsx(className, hashId.value, contextClassName.value)
 
       const { image: mergedImageStyle, ...restMergedStyles } = mergedStyles.value
-      const otherProps = omit(props, [
+      const otherProps = omit(toRaw(props), [
         'prefixCls',
         'preview',
         'styles',

@@ -3,7 +3,7 @@ import type { App, CSSProperties, PublicProps, SlotsType, VNode, VNodeChild } fr
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { SelectCommonPlacement } from '../_util/motion'
 import type { InputStatus } from '../_util/statusUtils'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { Variant } from '../config-provider/context'
 import type { SizeType } from '../config-provider/SizeContext'
 import type { SelectPopupSemanticClassNames, SelectPopupSemanticStyles } from '../select'
@@ -12,7 +12,7 @@ import VcCascader, { SHOW_CHILD, SHOW_PARENT } from '@v-c/cascader'
 import { clsx } from '@v-c/util'
 import { getTransitionName } from '@v-c/util/dist/utils/transition'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import {
   getAttrStyleAndClass,
   useMergeSemantic,
@@ -219,18 +219,18 @@ export interface CascaderSlots<OptionType extends DefaultOptionType = DefaultOpt
   default?: () => any
 }
 
-export interface CascaderEmits<
+export type CascaderEmits<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
   Multiple extends boolean = boolean,
-> {
+> = EmitsMap<{
   'openChange': (open: boolean) => void
   'dropdownVisibleChange': (visible: boolean) => void
   'popupVisibleChange': (visible: boolean) => void
   'change': NonNullable<VcCascaderProps<OptionType, ValueField, Multiple>['onChange']>
   'update:value': (value: any) => void
   'search': NonNullable<VcCascaderProps<OptionType, ValueField, Multiple>['onSearch']>
-}
+}>
 export interface CascaderEmitsProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
@@ -429,6 +429,7 @@ const InternalCascader = defineComponent<
     })
 
     return () => {
+      const rawProps = toRaw(props)
       const {
         popupClassName,
         dropdownClassName,
@@ -461,7 +462,7 @@ const InternalCascader = defineComponent<
         popupStyle: _popupStyle,
         dropdownStyle: _dropdownStyle,
         ...rest
-      } = props
+      } = rawProps
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
       const customSuffix = getCustomSuffix(slots, props)
       const mergedCustomSuffix = customSuffix !== undefined

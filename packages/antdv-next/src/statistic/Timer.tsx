@@ -1,9 +1,10 @@
 import type { SlotsType } from 'vue'
+import type { EmitsMap } from '../_util/type.ts'
 import type { StatisticProps, StatisticSlots } from './Statistic.tsx'
 import type { FormatConfig, valueType } from './utils.ts'
 import raf from '@v-c/util/dist/raf'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, onMounted, shallowRef, watch } from 'vue'
+import { computed, defineComponent, onMounted, shallowRef, toRaw, watch } from 'vue'
 import { cloneElement } from '../_util/vueNode.ts'
 import Statistic from './Statistic.tsx'
 
@@ -16,13 +17,13 @@ export type StatisticTimerProps = FormatConfig & StatisticProps & {
   format?: string
 }
 
-export interface StatisticTimeEmits {
+export type StatisticTimeEmits = EmitsMap<{
   /**
    * Only to be called when the type is `countdown`.
    */
   finish: () => void
   change: (value: number) => void
-}
+}>
 
 function getTime(value?: valueType) {
   return new Date(value as valueType).getTime()
@@ -100,12 +101,13 @@ const StatisticTimer = defineComponent<
     const valueRender: StatisticProps['valueRender'] = node =>
       cloneElement(node, { title: undefined })
     return () => {
+      const rawProps = toRaw(props)
       // ======================== Render ========================
       return (
         <Statistic
           {...attrs}
-          {...omit(props, ['value', 'format', 'type'])}
-          value={props.value}
+          {...omit(rawProps, ['value', 'format', 'type'])}
+          value={rawProps.value}
           valueRender={valueRender}
           formatter={formatter}
           v-slots={slots}

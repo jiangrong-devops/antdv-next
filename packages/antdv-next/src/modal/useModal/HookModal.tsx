@@ -2,7 +2,7 @@ import type { SlotsType } from 'vue'
 import type { EmptyEmit } from '../../_util/type.ts'
 import type { ConfigUpdate } from '../confirm.tsx'
 import type { ModalFuncProps } from '../interface.ts'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import { useBaseConfig } from '../../config-provider/context'
 import defaultLocale from '../../locale/en_US'
 import useLocale from '../../locale/useLocale'
@@ -35,10 +35,13 @@ const HookModal = defineComponent<
     }
 
     const close = (...args: any[]) => {
+      // A second click during the leave motion must not cancel again
+      const wasOpen = open.value
       open.value = false
-      const triggerCancel = args.some(param => param?.triggerCancel)
+      const triggerCancel = wasOpen && args.some(param => param?.triggerCancel)
       if (triggerCancel) {
-        innerConfig.value.onCancel?.(() => {}, ...args.slice(1))
+        // Hand a promise back to the emitter, so Vue reports its rejection
+        return innerConfig.value.onCancel?.(() => {}, ...args.slice(1))
       }
     }
 
@@ -55,6 +58,7 @@ const HookModal = defineComponent<
     const [contextLocale] = useLocale('Modal', defaultLocale.Modal)
 
     return () => {
+      const rawProps = toRaw(props)
       return (
         <ConfirmDialog
           {...innerConfig.value}
@@ -66,8 +70,8 @@ const HookModal = defineComponent<
           cancelText={innerConfig.value.cancelText ?? contextLocale?.value?.cancelText}
           prefixCls={prefixCls.value}
           rootPrefixCls={rootPrefixCls.value}
-          onConfirm={props.onConfirm}
-          isSilent={props.isSilent}
+          onConfirm={rawProps.onConfirm}
+          isSilent={rawProps.isSilent}
         />
       )
     }

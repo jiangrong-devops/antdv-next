@@ -3,13 +3,13 @@ import type { CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { AllowClear } from '../_util/hooks/useAllowClear'
 import type { InputStatus } from '../_util/statusUtils'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { ComponentBaseProps, Variant } from '../config-provider/context'
 import type { SizeType } from '../config-provider/SizeContext'
 import VcInput from '@v-c/input'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import { ContextIsolator } from '../_util/ContextIsolator.tsx'
 import {
   getAttrStyleAndClass,
@@ -106,7 +106,7 @@ export interface InputProps extends ComponentBaseProps, BaseVcInputProps,
   styles?: InputStylesType
 }
 
-export interface InputEmits {
+export type InputEmits = EmitsMap<{
   'pressEnter': NonNullable<VcInputProps['onPressEnter']>
   'clear': () => void
   'change': NonNullable<VcInputProps['onChange']>
@@ -117,7 +117,7 @@ export interface InputEmits {
   'compositionstart': NonNullable<VcInputProps['onCompositionStart']>
   'compositionend': NonNullable<VcInputProps['onCompositionEnd']>
   'update:value': (value: VcInputProps['value']) => void
-}
+}>
 export interface InputEmitsProps {
   onPressEnter?: InputEmits['pressEnter']
   onClear?: InputEmits['clear']
@@ -317,6 +317,7 @@ const InternalInput = defineComponent<
     }
 
     return () => {
+      const rawProps = toRaw(props)
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs, {
         omit: ['onCompositionStart', 'onCompositionEnd', 'class'],
       })
@@ -346,7 +347,7 @@ const InternalInput = defineComponent<
         )
       }
 
-      const restProps = omit(props, omitKeys)
+      const restProps = omit(rawProps, omitKeys)
 
       const classesValue = clsx(
         contextClassName.value,
@@ -413,8 +414,8 @@ const InternalInput = defineComponent<
         <VcInput
           {...restAttrs}
           {...restProps}
-          maxLength={props.maxlength}
-          readOnly={props.readonly}
+          maxLength={rawProps.maxlength}
+          readOnly={rawProps.readonly}
           ref={inputRef as any}
           prefixCls={prefixCls.value}
           class={classesValue}
@@ -441,8 +442,8 @@ const InternalInput = defineComponent<
           onKeyUp={handleKeyUp}
           onCompositionStart={handleCompositionStart}
           onCompositionEnd={handleCompositionEnd}
-          dataAttrs={props.dataAttrs}
-          components={props.components}
+          dataAttrs={rawProps.dataAttrs}
+          components={rawProps.components}
           v-slots={{
             clearIcon: slots.clearIcon,
           }}

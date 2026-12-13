@@ -5,7 +5,7 @@ import type { ModalFuncProps, ModalLocale } from './interface'
 import { CheckCircleFilled, CloseCircleFilled, ExclamationCircleFilled, InfoCircleFilled } from '@antdv-next/icons'
 import { clsx } from '@v-c/util'
 import { getTransitionName } from '@v-c/util/dist/utils/transition'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, toRaw } from 'vue'
 import fallbackProp from '../_util/fallbackProp.ts'
 import { CONTAINER_MAX_OFFSET, normalizeMaskConfig } from '../_util/hooks'
 import { isNonNullable, isRenderable } from '../_util/is.ts'
@@ -27,7 +27,7 @@ const CONFIRM_OMIT_SEMANTIC_NAMES = ['body']
 export interface ConfirmDialogProps extends ModalFuncProps {
   prefixCls: string
   afterClose?: () => void
-  close?: (...args: any[]) => void
+  close?: (...args: any[]) => any
   /**
    * `close` prop support `...args` that pass to the developer
    * that we can not break this.
@@ -111,12 +111,13 @@ export const ConfirmContent = defineComponent<
     useModalProvider(memoizedValue as any)
 
     return () => {
+      const rawProps = toRaw(props)
       const {
         confirmPrefixCls,
         footer,
         contentClassName,
         contentStyle,
-      } = props
+      } = rawProps
       const content = getSlotPropsFnRun({}, props, 'content', false)
       const icon = getSlotPropsFnRun({}, props, 'icon', false)
       const title = getSlotPropsFnRun({}, props, 'title', false)
@@ -175,7 +176,7 @@ export const ConfirmContent = defineComponent<
                 </div>
               )
             : footer}
-          <Confirm prefixCls={props.prefixCls} />
+          <Confirm prefixCls={rawProps.prefixCls} />
         </div>
       )
     }
@@ -210,6 +211,7 @@ const ConfirmDialog = defineComponent<ConfirmDialogProps>(
     const mergedZIndex = computed(() => props.zIndex ?? token.value.zIndexPopupBase + CONTAINER_MAX_OFFSET)
 
     return () => {
+      const rawProps = toRaw(props)
       const {
         close,
         maskStyle,
@@ -227,8 +229,11 @@ const ConfirmDialog = defineComponent<ConfirmDialogProps>(
         type,
         maskClosable: customMaskClosable,
         mask,
+        // JSX merges `on*` listeners instead of overriding them, so leaving it in
+        // `restProps` would call it on top of the `close` below.
+        onCancel: _onCancel,
         ...restProps
-      } = props
+      } = rawProps
 
       const confirmPrefixCls = `${prefixCls}-confirm`
 
@@ -256,15 +261,20 @@ const ConfirmDialog = defineComponent<ConfirmDialogProps>(
         <Modal
           {...restProps as any}
           class={classString}
-          wrapClassName={clsx({ [`${confirmPrefixCls}-centered`]: !!props.centered }, wrapClassName)}
+          wrapClassName={clsx({ [`${confirmPrefixCls}-centered`]: !!rawProps.centered }, wrapClassName)}
           onCancel={() => {
-            close?.({ triggerCancel: true })
-            props.onConfirm?.(false)
+            try {
+              return close?.({ triggerCancel: true })
+            }
+            finally {
+              // Settles `await modal.confirm()`, even if `onCancel` throws
+              props.onConfirm?.(false)
+            }
           }}
           title={title}
           footer={null}
-          transitionName={getTransitionName(rootPrefixCls || '', 'zoom', props.transitionName)}
-          maskTransitionName={getTransitionName(rootPrefixCls || '', 'fade', props.maskTransitionName)}
+          transitionName={getTransitionName(rootPrefixCls || '', 'zoom', rawProps.transitionName)}
+          maskTransitionName={getTransitionName(rootPrefixCls || '', 'fade', rawProps.maskTransitionName)}
           mask={mergedMask}
           style={style as any}
           styles={semanticStyles}
@@ -295,7 +305,8 @@ const ConfirmDialog = defineComponent<ConfirmDialogProps>(
 const ConfirmDialogWrapper = defineComponent<ConfirmDialogProps>(
   (props) => {
     return () => {
-      const { rootPrefixCls, iconPrefixCls, direction, theme } = props
+      const rawProps = toRaw(props)
+      const { rootPrefixCls, iconPrefixCls, direction, theme } = rawProps
       return (
         <ConfigProvider
           prefixCls={rootPrefixCls}

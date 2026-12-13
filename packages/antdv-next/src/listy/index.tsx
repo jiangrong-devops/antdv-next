@@ -1,8 +1,9 @@
 import type { App, SlotsType } from 'vue'
+import type { EmitsMap } from '../_util/type'
 import type { ListyClassNames, ListyProps, ListyRef, ListyScrollToConfig, ListyStyles } from './interface'
 import VcListy from '@v-c/listy'
 import { clsx } from '@v-c/util'
-import { computed, defineComponent, shallowRef, useAttrs } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, useAttrs } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks/useMergeSemantic'
 import { useComponentBaseConfig } from '../config-provider/context'
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls'
@@ -18,9 +19,9 @@ export type {
   ScrollAlign,
 } from './interface'
 
-interface ListyEmits {
+type ListyEmits = EmitsMap<{
   scroll: (event: Event) => void
-}
+}>
 interface ListySlots {
   itemRender: (item: any) => any
 }
@@ -63,6 +64,7 @@ const Listy = defineComponent<ListyProps, ListyEmits, string, SlotsType<ListySlo
     },
   })
   return () => {
+    const rawProps = toRaw(props)
     const {
       classes,
       styles,
@@ -73,7 +75,7 @@ const Listy = defineComponent<ListyProps, ListyEmits, string, SlotsType<ListySlo
       class: _class,
       style: _style,
       ...restProps
-    } = props
+    } = rawProps
     const { className, restAttrs } = getAttrStyleAndClass(attrs, undefined, props)
 
     const rootClassNames = clsx(

@@ -4,7 +4,7 @@ import type { ConfigConsumerProps, Theme, ThemeConfig } from './context'
 import type { ConfigProviderProps as BaseConfigProviderProps, ConfigProviderEmits, ConfigProviderSlots } from './define'
 import { createTheme, useStyleContext } from '@antdv-next/cssinjs'
 import { IconContextProvider } from '@antdv-next/icons'
-import { computed, defineComponent, shallowReactive } from 'vue'
+import { computed, defineComponent, shallowReactive, toRaw } from 'vue'
 import { useWarningProvider } from '../_util/warning.ts'
 import { ANT_MARK, LocaleProvider, useLocaleContext } from '../locale'
 import { defaultTheme, DesignTokenProvider } from '../theme/context.ts'
@@ -209,7 +209,6 @@ const ProviderChildren = defineComponent<
     }
     const iconPrefixCls = computed(() => props.iconPrefixCls ?? props?.parentContext?.iconPrefixCls ?? defaultIconPrefixCls)
     const csp = computed(() => props.csp ?? props?.parentContext?.csp)
-    useStyle(iconPrefixCls, csp)
     const mergedTheme = useTheme(
       theme,
       parentTheme,
@@ -219,6 +218,10 @@ const ProviderChildren = defineComponent<
         }
       }),
     )
+    // Same as `genStyleHooks`: read `zeroRuntime` once, the hook can not be registered conditionally later.
+    if (!mergedTheme.value?.zeroRuntime) {
+      useStyle(iconPrefixCls, csp)
+    }
     const memoedConfig = computed(() => {
       const parentConfig = {
         ...props.parentContext,
@@ -318,6 +321,7 @@ const ProviderChildren = defineComponent<
       strict,
     })
     return () => {
+      const rawProps = toRaw(props)
       let childNode = slots?.default?.()
 
       if (locale.value) {
@@ -331,22 +335,22 @@ const ProviderChildren = defineComponent<
       if (iconPrefixCls.value || csp.value) {
         childNode = <IconContextProvider {...memoIconContextValue.value}>{childNode}</IconContextProvider>
       }
-      if (props.componentSize) {
-        childNode = <SizeProvider size={props.componentSize}>{childNode}</SizeProvider>
+      if (rawProps.componentSize) {
+        childNode = <SizeProvider size={rawProps.componentSize}>{childNode}</SizeProvider>
       }
 
       // ================================ Tooltip Unique ===============================
-      if (props?.tooltip?.unique) {
+      if (rawProps?.tooltip?.unique) {
         childNode = <UniqueProvider>{childNode}</UniqueProvider>
       }
 
-      if (props.theme) {
+      if (rawProps.theme) {
         childNode = <DesignTokenProvider value={memoTheme.value}>{childNode}</DesignTokenProvider>
       }
 
       // =================================== Render ===================================
-      if (props?.componentDisabled !== undefined) {
-        childNode = <DisabledContextProvider disabled={props.componentDisabled}>{childNode}</DisabledContextProvider>
+      if (rawProps?.componentDisabled !== undefined) {
+        childNode = <DisabledContextProvider disabled={rawProps.componentDisabled}>{childNode}</DisabledContextProvider>
       }
 
       return childNode
@@ -371,12 +375,13 @@ const ConfigProvider = defineComponent<
     const context = useConfig()
     const { locale } = useLocaleContext() ?? {}
     return () => {
-      const renderEmpty = slots?.renderEmpty ?? props?.renderEmpty
-      const transformCellText = slots?.transformCellText ?? props?.transformCellText
+      const rawProps = toRaw(props)
+      const renderEmpty = slots?.renderEmpty ?? rawProps?.renderEmpty
+      const transformCellText = slots?.transformCellText ?? rawProps?.transformCellText
       return (
         <ProviderChildren
           parentContext={context.value}
-          {...props}
+          {...rawProps}
           renderEmpty={renderEmpty}
           transformCellText={transformCellText}
           legacyLocale={locale?.value}

@@ -1,12 +1,12 @@
 import type { CSSProperties, InjectionKey, Ref, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { Breakpoint } from '../_util/responsiveObserver'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import { BarsOutlined, LeftOutlined, RightOutlined } from '@antdv-next/icons'
 import { classNames } from '@v-c/util'
 import canUseDom from '@v-c/util/dist/Dom/canUseDom'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, inject, onBeforeUnmount, provide, ref, shallowRef, watch } from 'vue'
+import { computed, defineComponent, inject, onBeforeUnmount, provide, ref, shallowRef, toRaw, watch } from 'vue'
 import { useMergeSemantic, useToArr, useToProps } from '../_util/hooks'
 import { addMediaQueryListener, removeMediaQueryListener } from '../_util/mediaQueryUtil.ts'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
@@ -81,11 +81,11 @@ export interface SiderProps extends
   styles?: SiderStylesType
 }
 
-export interface SiderEmits {
+export type SiderEmits = EmitsMap<{
   'collapse': (collapsed: boolean, type: CollapseType) => void
   'update:collapsed': (collapsed: boolean) => void
   'breakpoint': (broken: boolean) => void
-}
+}>
 export interface SiderEmitsProps {
   onCollapse?: SiderEmits['collapse']
   'onUpdate:collapsed'?: SiderEmits['update:collapsed']
@@ -213,13 +213,14 @@ const Sider = defineComponent<
     siderCollapsed: collapsed,
   })
   return () => {
+    const rawProps = toRaw(props)
     const {
       collapsedWidth,
       reverseArrow,
       zeroWidthTriggerStyle,
       theme,
       collapsible,
-    } = props
+    } = rawProps
     const trigger = getSlotPropsFnRun(slots, props, 'trigger', !!slots.trigger)
     // special trigger when collapsedWidth == 0
     const zeroWidthTrigger = Number.parseFloat(String(collapsedWidth || 0)) === 0

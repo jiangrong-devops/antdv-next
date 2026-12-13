@@ -2,7 +2,7 @@ import type { Reference, TableProps as VcTableProps } from '@v-c/table'
 import type { CSSProperties, InjectionKey, Ref, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { Breakpoint } from '../_util/responsiveObserver.ts'
-import type { AnyObject, VueNode } from '../_util/type.ts'
+import type { AnyObject, EmitsMap, VueNode } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context.ts'
 import type { SizeType } from '../config-provider/SizeContext'
 import type { PaginationSemanticClassNames, PaginationSemanticStyles } from '../pagination/interface.ts'
@@ -29,8 +29,9 @@ import VcTable, { INTERNAL_HOOKS, VirtualTable as VcVirtualTable } from '@v-c/ta
 import { clsx } from '@v-c/util'
 import pickAttrs from '@v-c/util/dist/pickAttrs'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, h, inject, provide, shallowRef, watch, watchEffect } from 'vue'
+import { computed, defineComponent, h, inject, provide, shallowRef, toRaw, watch, watchEffect } from 'vue'
 import { getAttrStyleAndClass, mergeClassNames, mergeStyles, resolveStyleOrClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
+import { useSlotSources } from '../_util/hooks/useSlotSources.ts'
 import scrollTo from '../_util/scrollTo.ts'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
 import { devUseWarning, isDev } from '../_util/warning.ts'
@@ -75,9 +76,9 @@ const HeaderTableContextKey: InjectionKey<Ref<HeaderTableContextValue>> = Symbol
 
 export interface HeaderTableProps {}
 
-export interface HeaderTableEmits {
+export type HeaderTableEmits = EmitsMap<{
   [key: string]: (...args: any[]) => void
-}
+}>
 
 export interface HeaderTableSlots {
   default?: () => any
@@ -218,7 +219,7 @@ export interface InternalTableProps<RecordType = AnyObject> extends TableProps<R
   _renderTimes: number
 }
 
-export interface TableEmits<RecordType = AnyObject> {
+export type TableEmits<RecordType = AnyObject> = EmitsMap<{
   'change': (
     pagination: TablePaginationConfig,
     filters: Record<string, FilterValue | null>,
@@ -229,7 +230,7 @@ export interface TableEmits<RecordType = AnyObject> {
   'scroll': NonNullable<VcTableProps['onScroll']>
   /** Fired once per drag on a `resizable` column. `columnKey` is the key the width is tracked by (the column `key`, or its position when unset). */
   'resizeColumn': (width: number, column: ColumnType<RecordType>, columnKey: Key) => void
-}
+}>
 
 export interface TableExpose extends Reference {}
 export interface TableEmitsProps<RecordType = AnyObject> {
@@ -668,7 +669,20 @@ const InternalTable = defineComponent<
       }
     })
 
+    // The render functions below keep one identity, so `@v-c/table` can't tell when the
+    // slot behind them is replaced (e.g. `v-if` / `v-else` templates). Reading the slot
+    // source inside them re-renders just the cells and expanded rows that use it; a new
+    // function would re-render every row.
+    const { sources: slotSources, renderNotifier } = useSlotSources([
+      'headerCell',
+      'bodyCell',
+      'expandedRowRender',
+      'filterDropdown',
+      'filterIcon',
+    ])
+
     const renderHeaderCell = (ctx: { column: ColumnType, index: number, text: any }) => {
+      void slotSources.headerCell.value
       const node = getSlotPropsFnRun(slots, props as any, 'headerCell', true, ctx)
       if (node === null || node === undefined) {
         if (contextHeaderCell.value) {
@@ -679,6 +693,7 @@ const InternalTable = defineComponent<
     }
 
     const renderBodyCell = (ctx: { column: ColumnType, index: number, text: any, record: any }) => {
+      void slotSources.bodyCell.value
       const node = getSlotPropsFnRun(slots, props as any, 'bodyCell', true, ctx)
       if (node === null || node === undefined) {
         if (contextBodyCell.value) {
@@ -698,29 +713,35 @@ const InternalTable = defineComponent<
     // these may be recreated per render; the reactive inputs are read inside.
     const transformTitleColumns = computed(() => useTitleColumns(columnTitleProps.value)[0])
 
-    const renderExpandedRow = (record: AnyObject, index: number, indent: number, expanded: boolean) =>
-      getSlotPropsFnRun(slots, props as any, 'expandedRowRender', true, {
+    const renderExpandedRow = (record: AnyObject, index: number, indent: number, expanded: boolean) => {
+      void slotSources.expandedRowRender.value
+      return getSlotPropsFnRun(slots, props as any, 'expandedRowRender', true, {
         record,
         index,
         indent,
         expanded,
       })
-    const renderFilterDropdown = slots.filterDropdown
-      ? (ctx: FilterDropdownProps & { column: ColumnType }) =>
-          getSlotPropsFnRun(slots, props as any, 'filterDropdown', false, ctx)
-      : undefined
-    const renderFilterIcon = slots.filterIcon
-      ? (ctx: { column: ColumnType, filtered: boolean }) =>
-          getSlotPropsFnRun(slots, props as any, 'filterIcon', false, ctx)
-      : undefined
+    }
+    // These slots may show up after setup (`v-if` on the template). Only their presence
+    // feeds the columns, so swapping one for another doesn't rebuild every column.
+    const hasFilterDropdown = computed(() => !!slotSources.filterDropdown.value)
+    const hasFilterIcon = computed(() => !!slotSources.filterIcon.value)
+    const renderFilterDropdown = (ctx: FilterDropdownProps & { column: ColumnType }) => {
+      void slotSources.filterDropdown.value
+      return getSlotPropsFnRun(slots, props as any, 'filterDropdown', false, ctx)
+    }
+    const renderFilterIcon = (ctx: { column: ColumnType, filtered: boolean }) => {
+      void slotSources.filterIcon.value
+      return getSlotPropsFnRun(slots, props as any, 'filterIcon', false, ctx)
+    }
     const transformFilterColumns = computed(() => useFilter({
       prefixCls: prefixCls.value,
       dropdownPrefixCls: getPrefixCls('dropdown', props.dropdownPrefixCls),
       mergedFilterStates: mergedFilterStates.value,
       filterStates,
       onFilterChange,
-      filterDropdown: renderFilterDropdown,
-      filterIcon: renderFilterIcon,
+      filterDropdown: hasFilterDropdown.value ? renderFilterDropdown : undefined,
+      filterIcon: hasFilterIcon.value ? renderFilterIcon : undefined,
       getPopupContainer: props.getPopupContainer || contextGetPopupContainer,
       locale: mergedLocale.value,
       rootClassName: clsx(props.rootClass, cssVarCls.value, rootCls.value, hashId.value),
@@ -824,7 +845,8 @@ const InternalTable = defineComponent<
     const onInternalResizeColumn = (width: number, column: ColumnType, columnKey: Key) => emit('resizeColumn', width, column, columnKey)
 
     return () => {
-      const { locale } = props
+      const rawProps = toRaw(props)
+      const { locale } = rawProps
       const mergedEmptyNodeFn = () => {
         if (spinProps.value?.spinning && rawData.value === EMPTY_LIST) {
           return null
@@ -915,7 +937,7 @@ const InternalTable = defineComponent<
         {
           [`${prefixCls.value}-wrapper-rtl`]: direction.value === 'rtl',
         },
-        props.rootClass,
+        rawProps.rootClass,
         mergedClassNames.value.root,
         hashId.value,
         className,
@@ -931,9 +953,9 @@ const InternalTable = defineComponent<
         {
           [`${prefixCls.value}-medium`]: mergedSize.value === 'middle' || mergedSize.value === 'medium',
           [`${prefixCls.value}-small`]: mergedSize.value === 'small',
-          [`${prefixCls.value}-bordered`]: props.bordered,
+          [`${prefixCls.value}-bordered`]: rawProps.bordered,
           [`${prefixCls.value}-empty`]: rawData.value.length === 0,
-          [`${prefixCls.value}-no-header`]: !title && props.showHeader === false,
+          [`${prefixCls.value}-no-header`]: !title && rawProps.showHeader === false,
         },
         cssVarCls.value,
         rootCls.value,
@@ -982,6 +1004,7 @@ const InternalTable = defineComponent<
             />
             {paginationNodes.bottom}
           </Spin>
+          {renderNotifier()}
         </div>
       )
     }

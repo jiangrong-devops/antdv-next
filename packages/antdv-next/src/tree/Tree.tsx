@@ -2,12 +2,12 @@ import type { BasicDataNode, DataNode, TreeRef, TreeProps as VcTreeProps } from 
 import type { Key } from '@v-c/util/dist/type'
 import type { CSSProperties, EmitFn, PublicProps, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import { HolderOutlined } from '@antdv-next/icons'
 import VcTree from '@v-c/tree'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import initCollapseMotion from '../_util/motion.ts'
 import { normalizeStyle } from '../_util/styleUtils'
@@ -227,17 +227,17 @@ export interface TreeProps<T extends BasicDataNode = DataNode>
   tabindex?: number
 }
 
-export interface TreeEmits<T extends BasicDataNode = DataNode> {
+export type TreeEmits<T extends BasicDataNode = DataNode> = EmitsMap<{
   'click': NonNullable<VcTreeProps<T>['onClick']>
   'check': NonNullable<VcTreeProps<T>['onCheck']>
   'expand': NonNullable<VcTreeProps<T>['onExpand']>
   'select': NonNullable<VcTreeProps<T>['onSelect']>
-  'blur': NonNullable<VcTreeProps<T>['onBlur']>
-  'focus': NonNullable<VcTreeProps<T>['onFocus']>
+  'blur': NonNullable<VcTreeProps<BasicDataNode>['onBlur']>
+  'focus': NonNullable<VcTreeProps<BasicDataNode>['onFocus']>
   'rightClick': NonNullable<VcTreeProps<T>['onRightClick']>
   'dblclick': NonNullable<VcTreeProps<T>['onDoubleClick']>
   'doubleClick': NonNullable<VcTreeProps<T>['onDoubleClick']>
-  'contextmenu': NonNullable<VcTreeProps<T>['onContextMenu']>
+  'contextmenu': NonNullable<VcTreeProps<BasicDataNode>['onContextMenu']>
   'dragstart': NonNullable<VcTreeProps<T>['onDragStart']>
   'dragenter': NonNullable<VcTreeProps<T>['onDragEnter']>
   'dragover': NonNullable<VcTreeProps<T>['onDragOver']>
@@ -247,14 +247,14 @@ export interface TreeEmits<T extends BasicDataNode = DataNode> {
   'load': NonNullable<VcTreeProps<T>['onLoad']>
   'mouseleave': NonNullable<VcTreeProps<T>['onMouseLeave']>
   'mouseenter': NonNullable<VcTreeProps<T>['onMouseEnter']>
-  'scroll': NonNullable<VcTreeProps<T>['onScroll']>
-  'activeChange': NonNullable<VcTreeProps<T>['onActiveChange']>
-  'keydown': NonNullable<VcTreeProps<T>['onKeyDown']>
+  'scroll': NonNullable<VcTreeProps<BasicDataNode>['onScroll']>
+  'activeChange': NonNullable<VcTreeProps<BasicDataNode>['onActiveChange']>
+  'keydown': NonNullable<VcTreeProps<BasicDataNode>['onKeyDown']>
   'update:expandedKeys': (keys: Key[]) => void
   'update:checkedKeys': (keys: Key[]) => void
   'update:selectedKeys': (keys: Key[]) => void
   'update:activeKey': (key: Key) => void
-}
+}>
 export interface TreeEmitsProps<T extends BasicDataNode = DataNode> {
   onClick?: TreeEmits<T>['click']
   onCheck?: TreeEmits<T>['check']
@@ -379,6 +379,7 @@ const Tree = defineComponent<
       },
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         draggable,
         showLine,
@@ -388,7 +389,7 @@ const Tree = defineComponent<
         checkable,
         rootClass,
         tabindex,
-      } = props
+      } = rawProps
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
       const draggableIcon = getSlotPropsFnRun(slots, props, 'draggableIcon')
       const draggableConfigFn = () => {
@@ -416,7 +417,7 @@ const Tree = defineComponent<
         return mergedDraggable
       }
       const draggableConfig = draggableConfigFn()
-      const switcherIcon = slots?.switcherIcon ?? props?.switcherIcon
+      const switcherIcon = slots?.switcherIcon ?? rawProps?.switcherIcon
       const switcherLoadingIcon = getSlotPropsFnRun(slots, props, 'switcherLoadingIcon')
       const renderSwitcherIcon = (nodeProps: AntTreeNodeProps) => (
         <SwitcherIconCom
@@ -428,7 +429,7 @@ const Tree = defineComponent<
         />
       )
       const newProps = {
-        ...omit(props, ['icon']),
+        ...omit(rawProps, ['icon']),
         disabled: mergedDisabled.value,
         showLine: Boolean(showLine),
         dropIndicatorRender,
@@ -509,15 +510,15 @@ const Tree = defineComponent<
         },
       }
 
-      const icon = slots?.icon ?? props?.icon
-      const titleRender = slots?.titleRender ?? props?.titleRender
+      const icon = slots?.icon ?? rawProps?.icon
+      const titleRender = slots?.titleRender ?? rawProps?.titleRender
       return (
         <VcTree
           {...restAttrs}
           ref={treeRef}
           {...newProps as any}
-          virtual={props?.virtual ?? virtual.value}
-          itemHeight={props?.itemHeight ?? itemHeight.value}
+          virtual={rawProps?.virtual ?? virtual.value}
+          itemHeight={rawProps?.itemHeight ?? itemHeight.value}
           {...onAttrs}
           icon={icon}
           titleRender={titleRender}

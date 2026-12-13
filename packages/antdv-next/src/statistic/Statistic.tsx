@@ -1,11 +1,11 @@
 import type { CSSProperties, SlotsType, VNodeChild } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context.ts'
 import type { FormatConfig, valueType } from './utils.ts'
 import { classNames } from '@v-c/util'
 import pickAttrs from '@v-c/util/dist/pickAttrs'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import {
 
   useMergeSemantic,
@@ -64,10 +64,10 @@ type StatisticRectProps = FormatConfig & ComponentBaseProps & {
 
 export type StatisticProps = StatisticRectProps
 
-export interface StatisticEmits {
+export type StatisticEmits = EmitsMap<{
   mouseenter: (e: MouseEvent) => void
   mouseleave: (e: MouseEvent) => void
-}
+}>
 
 export interface StatisticRef {
   nativeElement: HTMLDivElement | null
@@ -140,6 +140,7 @@ const Statistic = defineComponent<
       emit('mouseleave', e)
     }
     return () => {
+      const rawProps = toRaw(props)
       const {
         decimalSeparator,
         groupSeparator,
@@ -150,7 +151,7 @@ const Statistic = defineComponent<
         loading,
         valueStyle,
         valueRender,
-      } = props
+      } = rawProps
       const title = getSlotPropsFnRun(slots, props, 'title')
       const prefix = getSlotPropsFnRun(slots, props, 'prefix')
       const suffix = getSlotPropsFnRun(slots, props, 'suffix')

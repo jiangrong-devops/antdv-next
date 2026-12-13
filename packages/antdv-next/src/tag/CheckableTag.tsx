@@ -1,7 +1,7 @@
 import type { SlotsType } from 'vue'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context.ts'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, toRaw } from 'vue'
 import { pureAttrs } from '../_util/hooks'
 import { clsx, getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
 import { useComponentBaseConfig, useConfig } from '../config-provider/context.ts'
@@ -21,12 +21,12 @@ export interface CheckableTagProps extends ComponentBaseProps,
   disabled?: boolean
 }
 
-export interface CheckableTagEmits {
+export type CheckableTagEmits = EmitsMap<{
   'change': (checked: boolean) => void
   'update:checked': (checked: boolean) => void
   'click': (e: MouseEvent) => void
   'keydown': (e: KeyboardEvent) => void
-}
+}>
 export interface CheckableTagEmitsProps {
   onChange?: CheckableTagEmits['change']
   'onUpdate:checked'?: CheckableTagEmits['update:checked']
@@ -78,8 +78,9 @@ const CheckableTag = defineComponent<
     const [hashId, cssVarCls] = useStyle(prefixCls)
 
     return () => {
+      const rawProps = toRaw(props)
       const tag = configCtx.value.tag
-      const { checked } = props
+      const { checked } = rawProps
       const cls = clsx(
         prefixCls.value,
         `${prefixCls.value}-checkable`,

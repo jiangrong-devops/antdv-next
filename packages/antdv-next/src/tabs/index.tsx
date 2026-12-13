@@ -1,14 +1,14 @@
 import type { GetIndicatorSize, MoreProps, TabsProps as VcTabsProps, Tab as VcTabType } from '@v-c/tabs'
 import type { App, CSSProperties, PublicProps, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context.ts'
 import type { SizeType } from '../config-provider/SizeContext.tsx'
 import { CloseOutlined, EllipsisOutlined, PlusOutlined } from '@antdv-next/icons'
 import VcTabs from '@v-c/tabs'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, shallowRef, toRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, toRef } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
 import { devUseWarning, isDev } from '../_util/warning.ts'
@@ -96,13 +96,13 @@ export interface BaseTabsProps<Item extends Tab = TabItem> extends ComponentBase
   items?: Item[]
 }
 
-export interface TabsEmits {
+export type TabsEmits = EmitsMap<{
   'edit': (e: MouseEvent | KeyboardEvent | string, action: 'add' | 'remove') => void
   'change': NonNullable<VcTabsProps['onChange']>
   'tabClick': NonNullable<VcTabsProps['onTabClick']>
   'tabScroll': NonNullable<VcTabsProps['onTabScroll']>
   'update:activeKey': (activeKey: string) => void
-}
+}>
 export interface TabsEmitsProps {
   onEdit?: TabsEmits['edit']
   onChange?: TabsEmits['change']
@@ -311,6 +311,7 @@ const InternalTabs = defineComponent<
     }
 
     return () => {
+      const rawProps = toRaw(props)
       const { className: attrClassName, style: attrStyle, restAttrs } = getAttrStyleAndClass(attrs)
       const addIcon = (getSlotPropsFnRun(slots, props, 'addIcon') ?? contextAddIcon.value) || <PlusOutlined />
       const removeIcon = getSlotPropsFnRun(slots, props, 'removeIcon') ?? contextRemoveIcon.value ?? <CloseOutlined />
@@ -356,7 +357,7 @@ const InternalTabs = defineComponent<
 
       const editable = editableFn()
       const restProps = omit(
-        props,
+        rawProps,
         [
           'items',
           'styles',
@@ -382,7 +383,7 @@ const InternalTabs = defineComponent<
         ],
       )
       const rootClassName = clsx(
-        props.rootClass,
+        rawProps.rootClass,
         contextClassName.value,
         mergedClassNames.value.root,
         {
@@ -411,14 +412,14 @@ const InternalTabs = defineComponent<
         ...attrStyle,
       }
       let renderTabBar: any | undefined
-      if (slots.renderTabBar || props.renderTabBar) {
+      if (slots.renderTabBar || rawProps.renderTabBar) {
         renderTabBar = (tabBarProps: any, TabNavListComponent: any) => {
           return getSlotPropsFnRun(slots, props, 'renderTabBar', true, { props: tabBarProps, TabNavListComponent })
         }
       }
       let tabBarExtraContent: any
-      if (props.tabBarExtraContent) {
-        tabBarExtraContent = props.tabBarExtraContent
+      if (rawProps.tabBarExtraContent) {
+        tabBarExtraContent = rawProps.tabBarExtraContent
       }
       else {
         const leftExtra = getSlotPropsFnRun(slots, {}, 'leftExtra')
@@ -461,11 +462,11 @@ const InternalTabs = defineComponent<
           animated={mergedAnimated.value}
           indicator={mergedIndicator.value}
           scrollPosition={mergedScrollPosition.value}
-          destroyOnHidden={props.destroyOnHidden ?? props.destroyInactiveTabPane}
+          destroyOnHidden={rawProps.destroyOnHidden ?? rawProps.destroyInactiveTabPane}
           tabPosition={mergedPlacement.value}
           // must stay after the spreads: `restProps` carries `direction: undefined`
           // (inherited VcTabs prop) which would clobber the context-derived value (#883)
-          direction={props.direction ?? direction.value}
+          direction={rawProps.direction ?? direction.value}
           onChange={onInternalChange}
           onTabClick={onInternalTabClick}
           onTabScroll={onInternalTabScroll}

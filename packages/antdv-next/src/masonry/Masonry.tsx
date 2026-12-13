@@ -1,6 +1,7 @@
 import type { CSSProperties, PublicProps, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { Breakpoint } from '../_util/responsiveObserver'
+import type { EmitsMap } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context'
 import type { RowProps } from '../grid'
 import type { ItemHeightData } from './hooks/usePositions'
@@ -10,7 +11,7 @@ import { clsx } from '@v-c/util'
 import isEqual from '@v-c/util/dist/isEqual'
 import { getTransitionGroupProps } from '@v-c/util/dist/utils/transition'
 import { createElementRef } from '@v-c/util/dist/vnode'
-import { computed, defineComponent, onMounted, ref, shallowRef, TransitionGroup, watch } from 'vue'
+import { computed, defineComponent, onMounted, ref, shallowRef, toRaw, TransitionGroup, watch } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { useChildLoadEvents } from '../_util/hooks/useChildLoadEvents.ts'
 import { responsiveArray } from '../_util/responsiveObserver'
@@ -69,9 +70,9 @@ export interface MasonryProps<T = any> extends ComponentBaseProps,
 
 }
 
-export interface MasonryEmits {
+export type MasonryEmits = EmitsMap<{
   layoutChange: (sortInfo: { key: Key, column: number }[]) => void
-}
+}>
 export interface MasonryEmitsProps {
   onLayoutChange?: MasonryEmits['layoutChange']
 }
@@ -283,11 +284,12 @@ const Masonry = defineComponent<
     )
 
     return () => {
-      const { fresh } = props
+      const rawProps = toRaw(props)
+      const { fresh } = rawProps
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
       const motionName = `${prefixCls.value}-item-fade`
       const transitionProps = getTransitionGroupProps(motionName)
-      const itemRender = slots?.itemRender ?? props?.itemRender
+      const itemRender = slots?.itemRender ?? rawProps?.itemRender
       return (
         <ResizeObserver onResize={collectItemSize}>
           <div

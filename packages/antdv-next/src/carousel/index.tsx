@@ -1,12 +1,12 @@
 import type { SlickProps as Settings } from '@v-c/slick'
 import type { App, ButtonHTMLAttributes, CSSProperties, SlotsType } from 'vue'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context.ts'
 import SlickCarousel from '@v-c/slick'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, onMounted, shallowRef, watch } from 'vue'
+import { computed, defineComponent, onMounted, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass } from '../_util/hooks'
 import { getSlotPropsFnRun } from '../_util/tools.ts'
 import { devUseWarning, isDev } from '../_util/warning.ts'
@@ -40,14 +40,14 @@ export interface CarouselSlots {
   nextArrow: () => any
 }
 
-export interface CarouselEmits {
+export type CarouselEmits = EmitsMap<{
   init: NonNullable<Settings['onInit']>
   reInit: NonNullable<Settings['onReInit']>
   edge: NonNullable<Settings['onEdge']>
   swipe: NonNullable<Settings['onSwipe']>
   lazyLoad: NonNullable<Settings['onLazyLoad']>
   lazyLoadError: NonNullable<Settings['onLazyLoadError']>
-}
+}>
 export interface CarouselEmitsProps {
   onInit?: CarouselEmits['init']
   onReInit?: CarouselEmits['reInit']
@@ -213,6 +213,7 @@ const Carousel = defineComponent<
       },
     }
     return () => {
+      const rawProps = toRaw(props)
       const {
         dots,
         rootClass,
@@ -222,8 +223,8 @@ const Carousel = defineComponent<
         arrows,
         draggable,
         waitForAnimate,
-      } = props
-      const otherProps = omit(props, omitKeys)
+      } = rawProps
+      const otherProps = omit(rawProps, omitKeys)
       const enableDots = !!dots
       const dsClass = clsx(
         dotsClass,

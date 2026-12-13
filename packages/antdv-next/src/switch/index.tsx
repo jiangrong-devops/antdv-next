@@ -1,14 +1,14 @@
 import type { SwitchChangeEventHandler, SwitchClickEventHandler } from '@v-c/switch'
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { ComponentBaseProps } from '../config-provider/context'
 import type { SizeType } from '../config-provider/SizeContext.tsx'
 import { LoadingOutlined } from '@antdv-next/icons'
 import VcSwitch from '@v-c/switch'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit/compat'
-import { computed, defineComponent, shallowRef, watch } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { isValueEqual } from '../_util/isEqual'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
@@ -76,12 +76,12 @@ export interface SwitchProps extends ComponentBaseProps,
   styles?: SwitchStylesType
 }
 
-export interface SwitchEmits {
+export type SwitchEmits = EmitsMap<{
   'change': SwitchChangeEventHandler
   'click': SwitchClickEventHandler
   'update:checked': (checked: CheckedValueType) => void
   'update:value': (checked: CheckedValueType) => void
-}
+}>
 export interface SwitchEmitsProps {
   onChange?: SwitchEmits['change']
   onClick?: SwitchEmits['click']
@@ -208,10 +208,11 @@ const Switch = defineComponent<
       blur: () => switchRef.value?.blur?.(),
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         loading,
         rootClass,
-      } = props
+      } = rawProps
       const checkedChildren = getSlotPropsFnRun(slots, props, 'checkedChildren')
       const unCheckedChildren = getSlotPropsFnRun(slots, props, 'unCheckedChildren')
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
@@ -243,7 +244,7 @@ const Switch = defineComponent<
         ...style,
       }
 
-      const restProps = omit(props, keys)
+      const restProps = omit(rawProps, keys)
       return (
         <Wave component="Switch" disabled={mergedDisabled.value}>
           <VcSwitch

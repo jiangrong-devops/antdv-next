@@ -2,12 +2,13 @@ import type { DrawerProps as VcDrawerProps } from '@v-c/drawer'
 import type { CSSMotionProps } from '@v-c/util/dist/utils/transition'
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { MaskType } from '../_util/hooks'
+import type { EmitsMap } from '../_util/type.ts'
 import type { DrawerClassNamesType, DrawerPanelProps, DrawerStylesType } from './DrawerPanel'
 import type { FocusableConfig, OmitFocusType } from './useFocusable.ts'
 import VcDrawer from '@v-c/drawer'
 import { clsx } from '@v-c/util'
 import { getTransitionName } from '@v-c/util/dist/utils/transition'
-import { computed, defineComponent, shallowRef, useId } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw, useId } from 'vue'
 import { ContextIsolator } from '../_util/ContextIsolator.tsx'
 import { getAttrStyleAndClass, useMergedMask, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps, useZIndex } from '../_util/hooks'
 import { isRenderable } from '../_util/is.ts'
@@ -57,7 +58,7 @@ export interface DrawerProps
   focusable?: FocusableConfig
 }
 
-export interface DrawerEmits {
+export type DrawerEmits = EmitsMap<{
   'update:open': (open: boolean) => void
   'close': (e: MouseEvent | KeyboardEvent) => void
   'keydown': (e: KeyboardEvent) => void
@@ -66,7 +67,7 @@ export interface DrawerEmits {
   'mouseleave': (e: MouseEvent) => void
   'mouseover': (e: MouseEvent) => void
   'click': (e: MouseEvent) => void
-}
+}>
 export interface DrawerEmitsProps {
   'onUpdate:open'?: DrawerEmits['update:open']
   onClose?: DrawerEmits['close']
@@ -225,6 +226,7 @@ const Drawer = defineComponent<
       useToProps(mergedProps),
     )
     return () => {
+      const rawProps = toRaw(props)
       const {
         rootClass,
         maskStyle,
@@ -241,7 +243,7 @@ const Drawer = defineComponent<
         destroyOnHidden,
         size,
         ...rest
-      } = props
+      } = rawProps
       const { className, restAttrs } = getAttrStyleAndClass(attrs)
       // =========================== Motion ===========================
       const maskMotion: CSSMotionProps = {
@@ -372,11 +374,12 @@ export const PurePanel = defineComponent<Omit<DrawerPanelProps, 'prefixCls'> & P
     const [hashId, cssVarCls] = useStyle(prefixCls)
 
     return () => {
+      const rawProps = toRaw(props)
       const { restAttrs, className, style } = getAttrStyleAndClass(attrs)
       const {
         placement = 'right',
         ...restProps
-      } = props
+      } = rawProps
       const cls = clsx(
         prefixCls.value,
         `${prefixCls.value}-pure`,

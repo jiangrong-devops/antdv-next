@@ -6,13 +6,13 @@ import type {
 } from '@v-c/segmented'
 import type { App, CSSProperties, PublicProps, SlotsType } from 'vue'
 import type { Orientation, SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { SizeType } from '../config-provider/SizeContext.tsx'
 import type { TooltipProps } from '../tooltip'
 import VcSegmented from '@v-c/segmented'
 import { clsx } from '@v-c/util'
 import { filterEmpty, removeUndefined } from '@v-c/util/dist/props-util'
-import { computed, defineComponent, useId } from 'vue'
+import { computed, defineComponent, toRaw, useId } from 'vue'
 import { pureAttrs, useMergeSemantic, useOrientation, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { isRenderable } from '../_util/is.ts'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools.ts'
@@ -91,10 +91,10 @@ export interface SegmentedProps<ValueType extends RcSegmentedValue = RcSegmented
   labelRender?: (option: SegmentedLabeledOption<ValueType>) => any
 }
 
-export interface SegmentedEmits<ValueType extends RcSegmentedValue = RcSegmentedValue> {
+export type SegmentedEmits<ValueType extends RcSegmentedValue = RcSegmentedValue> = EmitsMap<{
   'change': (value: ValueType) => void
   'update:value': (value: ValueType) => void
-}
+}>
 export interface SegmentedEmitsProps<ValueType extends RcSegmentedValue = RcSegmentedValue> {
   onChange?: SegmentedEmits<ValueType>['change']
   'onUpdate:value'?: SegmentedEmits<ValueType>['update:value']
@@ -193,6 +193,7 @@ const InternalSegmented = defineComponent<
       })
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         rootClass,
         block,
@@ -203,7 +204,7 @@ const InternalSegmented = defineComponent<
         iconRender,
         labelRender,
         ...restProps
-      } = props
+      } = rawProps
       const cls = clsx(
         (attrs as any).class,
         rootClass,

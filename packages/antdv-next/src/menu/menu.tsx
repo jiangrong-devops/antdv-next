@@ -1,6 +1,6 @@
 import type { MenuInfo, MenuItemProps, RenderIconInfo, SelectInfo, MenuProps as VcMenuProps } from '@v-c/menu'
 import type { CSSProperties, SlotsType } from 'vue'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { TooltipProps } from '../tooltip'
 import type { ItemType } from './interface.ts'
 import type { MenuContextProps, MenuTheme } from './MenuContext'
@@ -9,7 +9,7 @@ import VcMenu from '@v-c/menu'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit'
-import { computed, createVNode, defineComponent, isVNode, shallowRef } from 'vue'
+import { computed, createVNode, defineComponent, isVNode, shallowRef, toRaw } from 'vue'
 import { useMergeSemantic, useScopeIdOnElement, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import initCollapseMotion from '../_util/motion.ts'
 import { toPropsRefs } from '../_util/tools.ts'
@@ -175,14 +175,14 @@ type InternalMenuProps = MenuProps
     collapsedWidth?: string | number
   }
 
-export interface MenuEmits {
+export type MenuEmits = EmitsMap<{
   'click': (info: MenuInfo) => void
   'select': (info: SelectInfo) => void
   'deselect': (info: SelectInfo) => void
   'openChange': (openKeys: string[]) => void
   'update:openKeys': (openKeys: string[]) => void
   'update:selectedKeys': (selectedKeys: string[]) => void
-}
+}>
 
 export interface MenuEmitsProps {
   onClick?: MenuEmits['click']
@@ -347,19 +347,20 @@ const InternalMenu = defineComponent<
     }
 
     return () => {
+      const rawProps = toRaw(props)
       const mergedExpandIcon = getMergedExpandIcon()
-      const _getPopupContainer = props?.getPopupContainer ?? getPopupContainer
+      const _getPopupContainer = rawProps?.getPopupContainer ?? getPopupContainer
       const {
         theme,
         overflowedIndicatorPopupClassName,
         rootClass,
-      } = props
-      const passedProps = omit(props, omitPropKeys)
+      } = rawProps
+      const passedProps = omit(rawProps, omitPropKeys)
       const menuClassName = clsx(`${prefixCls.value}-${theme}`, contextClassName.value, (attrs as any).class)
-      const itemIcon = slots?.itemIcon ?? props?.itemIcon
-      const labelRender = slots?.labelRender ?? props?.labelRender
-      const extraRender = slots?.extraRender ?? props?.extraRender
-      const iconRender = slots?.iconRender ?? props?.iconRender
+      const itemIcon = slots?.itemIcon ?? rawProps?.itemIcon
+      const labelRender = slots?.labelRender ?? rawProps?.labelRender
+      const extraRender = slots?.extraRender ?? rawProps?.extraRender
+      const iconRender = slots?.iconRender ?? rawProps?.iconRender
       // ========================= Render ==========================
       return (
         <OverrideProvider value={null}>

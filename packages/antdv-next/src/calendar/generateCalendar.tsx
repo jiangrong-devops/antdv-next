@@ -3,10 +3,10 @@ import type { CellRenderInfo } from '@v-c/picker/dist/interface'
 import type { GenerateConfig } from '@v-c/picker/generate/index'
 import type { CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { AnyObject, VueNode } from '../_util/type'
+import type { AnyObject, EmitsMap, VueNode } from '../_util/type'
 import { PickerPanel } from '@v-c/picker'
 import { clsx, merge } from '@v-c/util'
-import { computed, defineComponent, ref, shallowRef, watch } from 'vue'
+import { computed, defineComponent, ref, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { devUseWarning, isDev } from '../_util/warning'
 import { useComponentBaseConfig } from '../config-provider/context'
@@ -127,12 +127,12 @@ export interface CalendarSlots<DateType = AnyObject> {
   [key: string]: any
 }
 
-export interface CalendarEmits<DateType = AnyObject> {
+export type CalendarEmits<DateType = AnyObject> = EmitsMap<{
   'change': (date: DateType) => void
   'update:value': (date: DateType) => void
   'panelChange': (date: DateType, mode: CalendarMode) => void
   'select': (date: DateType, selectInfo: SelectInfo) => void
-}
+}>
 export interface CalendarEmitsProps<DateType = AnyObject> {
   onChange?: CalendarEmits<DateType>['change']
   'onUpdate:value'?: CalendarEmits<DateType>['update:value']
@@ -407,6 +407,7 @@ function generateCalendar<DateType extends AnyObject>(generateConfig: GenerateCo
       })
 
       return () => {
+        const rawProps = toRaw(props)
         const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
 
         const { root, header, panelClassNames } = splitClassNames.value
@@ -421,7 +422,7 @@ function generateCalendar<DateType extends AnyObject>(generateConfig: GenerateCo
           onTypeChange: triggerModeChange,
         }
 
-        const hasHeaderRender = slots.headerRender || props.headerRender
+        const hasHeaderRender = slots.headerRender || rawProps.headerRender
         const headerNode = hasHeaderRender
           ? resolveRender('headerRender', [headerConfig], headerConfig)
           : undefined
@@ -432,12 +433,12 @@ function generateCalendar<DateType extends AnyObject>(generateConfig: GenerateCo
             class={clsx(
               calendarPrefixCls.value,
               {
-                [`${calendarPrefixCls.value}-full`]: props.fullscreen !== false,
-                [`${calendarPrefixCls.value}-mini`]: props.fullscreen === false,
+                [`${calendarPrefixCls.value}-full`]: rawProps.fullscreen !== false,
+                [`${calendarPrefixCls.value}-mini`]: rawProps.fullscreen === false,
                 [`${calendarPrefixCls.value}-rtl`]: direction.value === 'rtl',
               },
               contextClassName.value,
-              props.rootClass,
+              rawProps.rootClass,
               root,
               rootCls.value,
               hashId.value,
@@ -460,9 +461,9 @@ function generateCalendar<DateType extends AnyObject>(generateConfig: GenerateCo
                     value={mergedValue.value}
                     generateConfig={generateConfig}
                     mode={mergedMode.value}
-                    fullscreen={props.fullscreen !== false}
+                    fullscreen={rawProps.fullscreen !== false}
                     locale={locale.value?.lang as Locale}
-                    validRange={props.validRange}
+                    validRange={rawProps.validRange}
                     onChange={onInternalSelect}
                     onModeChange={triggerModeChange}
                   />
@@ -482,7 +483,7 @@ function generateCalendar<DateType extends AnyObject>(generateConfig: GenerateCo
               picker={panelMode.value}
               disabledDate={mergedDisabledDate.value}
               hideHeader
-              showWeek={props.showWeek}
+              showWeek={rawProps.showWeek}
             />
           </div>
         )

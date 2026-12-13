@@ -1,12 +1,13 @@
 import type { RateProps as VcRateProps } from '@v-c/rate'
 import type { App } from 'vue'
+import type { EmitsMap } from '../_util/type.ts'
 import type { SizeType } from '../config-provider/SizeContext.tsx'
 import type { TooltipProps } from '../tooltip'
 import { StarFilled } from '@antdv-next/icons'
 import VcRate from '@v-c/rate'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { defineComponent, shallowRef } from 'vue'
+import { defineComponent, shallowRef, toRaw } from 'vue'
 import { getAttrStyleAndClass } from '../_util/hooks'
 import { useComponentBaseConfig } from '../config-provider/context.ts'
 import { useDisabledContext } from '../config-provider/DisabledContext.tsx'
@@ -33,7 +34,7 @@ export interface RateProps extends Omit<
   tooltips?: (TooltipProps | string)[]
 }
 
-export interface RateEmits {
+export type RateEmits = EmitsMap<{
   'update:value': (value: number) => void
   'change': (value: number) => void
   'hoverChange': (value: number) => void
@@ -41,7 +42,7 @@ export interface RateEmits {
   'blur': () => void
   'keydown': (e: KeyboardEvent) => void
   'mouseleave': (e: FocusEvent) => void
-}
+}>
 export interface RateEmitsProps {
   'onUpdate:value'?: RateEmits['update:value']
   onChange?: RateEmits['change']
@@ -93,12 +94,13 @@ const Rate = defineComponent<
       },
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         character,
         disabled: customDisabled,
         rootClass,
         ...restProps
-      } = props
+      } = rawProps
       const mergedDisabled = customDisabled ?? disabled.value
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
       return (

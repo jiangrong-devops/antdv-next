@@ -3,7 +3,7 @@ import type { App, CSSProperties, PublicProps, SlotsType, VNode, VNodeChild } fr
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { SelectCommonPlacement } from '../_util/motion'
 import type { InputStatus } from '../_util/statusUtils'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { Variant } from '../config-provider/context'
 import type { SizeType } from '../config-provider/SizeContext'
 import type { SelectSuffixRenderInfo } from '../select/useIcons'
@@ -13,7 +13,7 @@ import VcTreeSelect, { SHOW_ALL, SHOW_CHILD, SHOW_PARENT, TreeNode } from '@v-c/
 import { clsx } from '@v-c/util'
 import { getTransitionName } from '@v-c/util/dist/utils/transition'
 import { omit } from 'es-toolkit/compat'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps, useZIndex } from '../_util/hooks'
 import useAllowClear from '../_util/hooks/useAllowClear'
 import genPurePanel from '../_util/PurePanel.tsx'
@@ -188,7 +188,7 @@ export interface TreeSelectProps<ValueType = any, OptionType extends DataNode = 
   variant?: Variant
 }
 
-export interface TreeSelectEmits<ValueType = any, OptionType extends DataNode = DataNode> {
+export type TreeSelectEmits<ValueType = any, OptionType extends DataNode = DataNode> = EmitsMap<{
   'focus': (e: FocusEvent) => void
   'blur': (e: FocusEvent) => void
   'keydown': NonNullable<VcTreeSelectProps['onKeyDown']>
@@ -209,7 +209,7 @@ export interface TreeSelectEmits<ValueType = any, OptionType extends DataNode = 
   'deselect': NonNullable<VcTreeSelectProps<ValueType, OptionType>['onDeselect']>
   'popupScroll': NonNullable<VcTreeSelectProps<ValueType, OptionType>['onPopupScroll']>
   'search': NonNullable<VcTreeSelectProps<ValueType, OptionType>['onSearch']>
-}
+}>
 export interface TreeSelectEmitsProps<ValueType = any, OptionType extends DataNode = DataNode> {
   onFocus?: TreeSelectEmits['focus']
   onBlur?: TreeSelectEmits['blur']
@@ -371,7 +371,7 @@ const InternalTreeSelect = defineComponent<
     }
 
     const prefixCls = computed<string>(() => getPrefixCls('select', customizePrefixCls.value))
-    const treePrefixCls = computed(() => getPrefixCls('select-tree', customizePrefixCls.value))
+    const treePrefixCls = computed(() => `${prefixCls.value}-tree`)
     const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction)
     const rootCls = useCSSVarCls(prefixCls)
     const treeSelectRootCls = useCSSVarCls(treeSelectPrefixCls)
@@ -450,6 +450,7 @@ const InternalTreeSelect = defineComponent<
       scrollTo: (arg: any) => treeSelectRef.value?.scrollTo?.(arg),
     })
     return () => {
+      const rawProps = toRaw(props)
       const {
         popupClassName,
         dropdownClassName,
@@ -472,9 +473,9 @@ const InternalTreeSelect = defineComponent<
         treeExpandAction,
         showCheckedStrategy,
         treeCheckStrictly,
-      } = props
-      const restProps = omit(props, omitKeys)
-      const treeTitleRender = slots?.treeTitleRender ?? props.treeTitleRender
+      } = rawProps
+      const restProps = omit(rawProps, omitKeys)
+      const treeTitleRender = slots?.treeTitleRender ?? rawProps.treeTitleRender
       const mergedPopupClassName = clsx(
         popupClassName || dropdownClassName,
         `${treeSelectPrefixCls.value}-dropdown`,
@@ -494,7 +495,7 @@ const InternalTreeSelect = defineComponent<
       const mergedCustomSuffix = customSuffix !== undefined
         ? customSuffix
         : getSlotPropsFnRun(slots, props, 'suffixIcon', false)
-      const showSuffix = useShowArrow(mergedCustomSuffix, props.showArrow)
+      const showSuffix = useShowArrow(mergedCustomSuffix, rawProps.showArrow)
       const mergedPopupMatchSelectWidth = popupMatchSelectWidth ?? dropdownMatchSelectWidth ?? configCtx.value?.popupMatchSelectWidth
       const isMultiple = !!(treeCheckable || multiple)
       const {
@@ -508,7 +509,7 @@ const InternalTreeSelect = defineComponent<
         suffix: mergedCustomSuffix,
         multiple: isMultiple,
         showSuffix,
-        showArrow: props.showArrow,
+        showArrow: rawProps.showArrow,
         hasFeedback,
         feedbackIcon,
         prefixCls: prefixCls.value,
@@ -640,7 +641,7 @@ const InternalTreeSelect = defineComponent<
       )
       const popupOverflow = configCtx.value?.popupOverflow
 
-      const tagRender = slots?.tagRender ?? props?.tagRender
+      const tagRender = slots?.tagRender ?? rawProps?.tagRender
 
       return (
         <VcTreeSelect

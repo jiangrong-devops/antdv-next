@@ -1,11 +1,12 @@
 import type { CheckboxChangeEvent } from '@v-c/checkbox'
 import type { CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
+import type { EmitsMap } from '../_util/type.ts'
 import type { ComponentBaseProps } from '../config-provider/context'
 import VcCheckbox from '@v-c/checkbox'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, nextTick, shallowRef, toRef, watch } from 'vue'
+import { computed, defineComponent, nextTick, shallowRef, toRaw, toRef, watch } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { isValueEqual } from '../_util/isEqual'
 import isNonNullable from '../_util/isNonNullable.ts'
@@ -48,7 +49,7 @@ export interface AbstractCheckboxProps extends ComponentBaseProps {
   unCheckedValue?: CheckedValueType
 }
 
-export interface CheckboxEmits {
+export type CheckboxEmits = EmitsMap<{
   'change': (checked: CheckboxChangeEvent) => void
   'update:checked': (checked: any) => void
   'update:value': (value: any) => void
@@ -59,7 +60,7 @@ export interface CheckboxEmits {
   'focus': (event: FocusEvent) => void
   'blur': (event: FocusEvent) => void
   'click': (event: MouseEvent) => void
-}
+}>
 export interface CheckboxEmitsProps {
   onChange?: CheckboxEmits['change']
   'onUpdate:checked'?: CheckboxEmits['update:checked']
@@ -246,7 +247,8 @@ const InternalCheckbox = defineComponent<
       input: computed(() => checkboxRef.value?.input),
     })
     return () => {
-      const { skipGroup, rootClass, indeterminate } = props
+      const rawProps = toRaw(props)
+      const { skipGroup, rootClass, indeterminate } = rawProps
       const children = checkRenderNode(slots?.default?.() ?? [])
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
 

@@ -1,3 +1,4 @@
+import type { EmitsMap } from '../_util/type.ts'
 import type { WarningContextProps } from '../_util/warning.ts'
 import type { Locale } from '../locale'
 import type { ColumnType } from '../table'
@@ -121,7 +122,7 @@ export interface ConfigProviderProps {
    * @default true
    */
   virtual?: boolean
-  popupMatchSelectWidth?: boolean
+  popupMatchSelectWidth?: boolean | number
   popupOverflow?: PopupOverflow
   theme?: ThemeConfig
   warning?: WarningContextProps
@@ -201,6 +202,6 @@ export interface ConfigProviderSlots {
   [key: string]: any
 }
 
-export interface ConfigProviderEmits {
+export type ConfigProviderEmits = EmitsMap<{
   [key: string]: any
-}
+}>

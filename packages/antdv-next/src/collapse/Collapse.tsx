@@ -1,14 +1,14 @@
 import type { ItemType } from '@v-c/collapse'
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type.ts'
+import type { EmitsMap, VueNode } from '../_util/type.ts'
 import type { SizeType } from '../config-provider/SizeContext.tsx'
 import type { CollapsibleType } from './CollapsePanel.tsx'
 import { RightOutlined } from '@antdv-next/icons'
 import VcCollapse from '@v-c/collapse'
 import { classNames } from '@v-c/util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, toRaw } from 'vue'
 import {
   useMergeSemantic,
   useSemanticRootStyle,
@@ -78,10 +78,10 @@ export interface CollapseProps extends
   items?: CollapseItemType[]
 }
 
-export interface CollapseEmits {
+export type CollapseEmits = EmitsMap<{
   'update:activeKey': (key: string[]) => void
   change: (key: string[]) => void
-}
+}>
 export interface CollapseEmitsProps {
   'onUpdate:activeKey'?: CollapseEmits['update:activeKey']
   onChange?: CollapseEmits['change']
@@ -192,7 +192,8 @@ const Collapse = defineComponent<
       })
     })
     return () => {
-      const { bordered, ghost, rootClass, destroyOnHidden } = props
+      const rawProps = toRaw(props)
+      const { bordered, ghost, rootClass, destroyOnHidden } = rawProps
       const collapseClassName = classNames(
         `${prefixCls.value}-icon-placement-${mergedPlacement.value}`,
         {
@@ -208,8 +209,8 @@ const Collapse = defineComponent<
         cssVarCls.value,
         mergedClassNames.value.root,
       )
-      const labelRender = slots?.labelRender ?? props?.labelRender
-      const contentRender = slots?.contentRender ?? props?.contentRender
+      const labelRender = slots?.labelRender ?? rawProps?.labelRender
+      const contentRender = slots?.contentRender ?? rawProps?.contentRender
       const items = sourceItems.value.map((item, index) => {
         const { classes: itemClasses, content: itemContent, ...restItem } = item
         const label = checkRenderNode(labelRender ? labelRender?.({ item, index }) : item.label)
@@ -230,7 +231,7 @@ const Collapse = defineComponent<
         <VcCollapse
           openMotion={openMotion.value}
           {...omit(attrs, ['class', 'style'])}
-          {...omit(props, ['rootClass', 'items', 'expandIconPlacement', 'classes', 'styles']) as any}
+          {...omit(rawProps, ['rootClass', 'items', 'expandIconPlacement', 'classes', 'styles']) as any}
           class={collapseClassName}
           prefixCls={prefixCls.value}
           style={[mergedStyles.value.root, (attrs as any).style]}

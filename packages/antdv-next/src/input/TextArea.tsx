@@ -7,13 +7,14 @@ import type { CSSProperties, SlotsType } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
 import type { AllowClear } from '../_util/hooks/useAllowClear'
 import type { InputStatus } from '../_util/statusUtils'
+import type { EmitsMap } from '../_util/type'
 import type { ComponentBaseProps, Variant } from '../config-provider/context'
 import type { SizeType } from '../config-provider/SizeContext'
 import type { InputValueModifiers } from './Input'
 import VcTextArea from '@v-c/textarea'
 import { clsx } from '@v-c/util'
 import { omit } from 'es-toolkit/compat'
-import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
+import { computed, defineComponent, onBeforeUnmount, shallowRef, toRaw } from 'vue'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import useAllowClear, { useAllowClearLabel } from '../_util/hooks/useAllowClear'
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils'
@@ -95,7 +96,7 @@ export interface TextAreaProps
   allowClear?: AllowClear
 }
 
-export interface TextAreaEmits {
+export type TextAreaEmits = EmitsMap<{
   'pressEnter': NonNullable<VcTextAreaProps['onPressEnter']>
   'change': NonNullable<VcTextAreaProps['onChange']>
   'focus': (e: FocusEvent) => void
@@ -106,7 +107,7 @@ export interface TextAreaEmits {
   'compositionend': (e: CompositionEvent) => void
   'mousedown': (e: MouseEvent) => void
   'update:value': (value?: string | number) => void
-}
+}>
 export interface TextAreaEmitsProps {
   onPressEnter?: TextAreaEmits['pressEnter']
   onChange?: TextAreaEmits['change']
@@ -270,14 +271,15 @@ const InternalTextArea = defineComponent<
     const handleCompositionEnd: TextAreaEmits['compositionend'] = e => emit('compositionend', e)
 
     return () => {
+      const rawProps = toRaw(props)
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
-      const restProps = omit(props, omitKeys)
+      const restProps = omit(rawProps, omitKeys)
 
       const textareaAttrs = {
         ...restAttrs,
-        maxLength: props.maxlength,
-        minLength: props.minlength,
-        readOnly: props.readonly,
+        maxLength: rawProps.maxlength,
+        minLength: rawProps.minlength,
+        readOnly: rawProps.readonly,
       }
 
       const classesValue = clsx(
@@ -322,7 +324,7 @@ const InternalTextArea = defineComponent<
             [`${prefixCls.value}-affix-wrapper-rtl`]: direction.value === 'rtl',
             [`${prefixCls.value}-affix-wrapper-sm`]: mergedSize.value === 'small',
             [`${prefixCls.value}-affix-wrapper-lg`]: mergedSize.value === 'large',
-            [`${prefixCls.value}-textarea-show-count`]: props.showCount || props.count?.show,
+            [`${prefixCls.value}-textarea-show-count`]: rawProps.showCount || rawProps.count?.show,
           },
           hashId.value,
         ),
@@ -354,7 +356,7 @@ const InternalTextArea = defineComponent<
           }
           onChange={handleChange}
           suffix={hasFeedback.value ? <span class={`${prefixCls.value}-textarea-suffix`}>{feedbackIcon.value}</span> : undefined}
-          showCount={props.showCount}
+          showCount={rawProps.showCount}
         />
       )
     }

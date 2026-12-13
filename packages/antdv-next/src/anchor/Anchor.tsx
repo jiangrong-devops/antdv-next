@@ -1,7 +1,7 @@
 import type { Key } from '@v-c/util/dist/type'
 import type { App, CSSProperties, SlotsType, VNodeChild } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { SlotsDefineType } from '../_util/type.ts'
+import type { EmitsMap, SlotsDefineType } from '../_util/type.ts'
 import type { AffixProps } from '../affix'
 import type { ComponentBaseProps } from '../config-provider/context'
 import type { AnchorLinkBaseProps } from './AnchorLink'
@@ -9,7 +9,7 @@ import { classNames } from '@v-c/util'
 import canUseDom from '@v-c/util/dist/Dom/canUseDom'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import scrollIntoView from 'scroll-into-view-if-needed'
-import { computed, defineComponent, nextTick, ref, shallowRef, watch, watchEffect } from 'vue'
+import { computed, defineComponent, nextTick, ref, shallowRef, toRaw, watch, watchEffect } from 'vue'
 import getScroll from '../_util/getScroll'
 import {
   useMergeSemantic,
@@ -80,10 +80,10 @@ export interface AnchorProps extends ComponentBaseProps,
   replace?: boolean
 }
 
-export interface AnchorEmits {
+export type AnchorEmits = EmitsMap<{
   click: (e: MouseEvent, link: { title: VNodeChild, href: string }) => any
   change: (currentActiveLink: string) => any
-}
+}>
 
 export interface AnchorEmitsProps {
   onClick?: AnchorEmits['click']
@@ -376,7 +376,8 @@ const Anchor = defineComponent<
     )
 
     return () => {
-      const { rootClass, affix, showInkInFixed, offsetTop } = props
+      const rawProps = toRaw(props)
+      const { rootClass, affix, showInkInFixed, offsetTop } = rawProps
       const wrapperClass = clsx(
         hashId.value,
         cssVarCls.value,
@@ -433,7 +434,7 @@ const Anchor = defineComponent<
         <div {...scopeIdAttrs} ref={wrapperRef} class={wrapperClass} style={wrapperStyle}>
           <div class={anchorClass}>
             <span class={inkClass} ref={spanLinkNode} style={mergedStyles.value.indicator} />
-            {createNestedLink(props.items)}
+            {createNestedLink(rawProps.items)}
           </div>
         </div>
       )
@@ -443,7 +444,7 @@ const Anchor = defineComponent<
         <>
           {affix
             ? (
-                <Affix offsetTop={props.offsetTop} target={getCurrentContainer} {...affixProps}>
+                <Affix offsetTop={rawProps.offsetTop} target={getCurrentContainer} {...affixProps}>
                   {anchorContent}
                 </Affix>
               )

@@ -15,7 +15,7 @@ import VcUpload from '@v-c/upload'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit'
-import { computed, defineComponent, getCurrentInstance, nextTick, shallowRef, watch } from 'vue'
+import { computed, defineComponent, getCurrentInstance, nextTick, shallowRef, toRaw, watch } from 'vue'
 import fallbackProp from '../_util/fallbackProp'
 import { getAttrStyleAndClass, useMergeSemantic, useSemanticRootStyle, useToArr, useToProps } from '../_util/hooks'
 import { toPropsRefs } from '../_util/tools'
@@ -258,6 +258,7 @@ const InternalUpload = defineComponent<
 
           try {
             clone = new File([originFileObj], originFileObj.name, {
+              lastModified: originFileObj.lastModified,
               type: originFileObj.type,
             }) as any as UploadFile
           }
@@ -266,8 +267,14 @@ const InternalUpload = defineComponent<
               type: originFileObj.type,
             }) as any as UploadFile
             clone.name = originFileObj.name
-            clone.lastModifiedDate = new Date()
-            clone.lastModified = new Date().getTime()
+            clone.lastModified = originFileObj.lastModified ?? Date.now()
+            clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified)
+          }
+
+          if (originFileObj.webkitRelativePath) {
+            Object.defineProperty(clone, 'webkitRelativePath', {
+              value: originFileObj.webkitRelativePath,
+            })
           }
 
           clone.uid = fileObj.uid
@@ -491,6 +498,7 @@ const InternalUpload = defineComponent<
     }
 
     return () => {
+      const rawProps = toRaw(props)
       const {
         type,
         multiple,
@@ -501,7 +509,7 @@ const InternalUpload = defineComponent<
         withCredentials,
         id,
         name,
-      } = props
+      } = rawProps
 
       const children = filterEmpty(slots.default?.() ?? [])
       const hasChildren = children.length > 0
@@ -513,9 +521,9 @@ const InternalUpload = defineComponent<
         onError,
         onProgress,
         onSuccess,
-        ...omit(props, ['classes', 'styles', 'rootClass', 'locale', 'maxCount', 'beforeUpload', 'onRemove', 'onPreview', 'onDownload']),
+        ...omit(rawProps, ['classes', 'styles', 'rootClass', 'locale', 'maxCount', 'beforeUpload', 'onRemove', 'onPreview', 'onDownload']),
         customRequest: customRequest.value,
-        data: props.data ?? {},
+        data: rawProps.data ?? {},
         multiple: multiple ?? false,
         action: action ?? '',
         accept: mergedAccept.value,

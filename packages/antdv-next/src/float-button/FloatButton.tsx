@@ -1,6 +1,6 @@
 import type { CSSProperties, SlotsType, StyleValue } from 'vue'
 import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { BadgeProps } from '../badge'
 import type { ButtonHTMLType, ButtonSemanticName } from '../button'
 import type { ButtonSemanticClassNames, ButtonSemanticStyles } from '../button/Button.tsx'
@@ -10,7 +10,7 @@ import { FileTextOutlined } from '@antdv-next/icons'
 import { classNames } from '@v-c/util'
 import { filterEmpty, removeUndefined } from '@v-c/util/dist/props-util'
 import { omit } from 'es-toolkit/compat'
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, toRaw } from 'vue'
 import convertToTooltipProps from '../_util/convertToTooltipProps'
 import { pureAttrs, useMergeSemantic, useToArr, useToProps, useZIndex } from '../_util/hooks'
 import { isRenderable } from '../_util/is'
@@ -73,13 +73,13 @@ export interface FloatButtonSlots {
   tooltip?: () => any
 }
 
-export interface FloatButtonEmits {
+export type FloatButtonEmits = EmitsMap<{
   click: (e: MouseEvent) => void
   mouseenter: (e: MouseEvent) => void
   mouseleave: (e: MouseEvent) => void
   focus: (e: FocusEvent) => void
   blur: (e: FocusEvent) => void
-}
+}>
 export interface FloatButtonEmitsProps {
   onClick?: FloatButtonEmits['click']
   onMouseenter?: FloatButtonEmits['mouseenter']
@@ -159,16 +159,18 @@ const InternalFloatButton = defineComponent<
     const zIndexStyle = computed(() => (zIndex.value === undefined ? undefined : { zIndex: zIndex.value }))
 
     return () => {
+      const rawProps = toRaw(props)
       const slotContent = filterEmpty(slots.default?.() ?? [])
       let contentNodes: any = null
       if (slotContent.length) {
         contentNodes = slotContent
       }
-      else if (props.content !== undefined) {
-        contentNodes = props.content
-      }
-      else if (props.description !== undefined) {
-        contentNodes = props.description
+      else {
+        const contentKey = rawProps.content !== undefined ? 'content' : 'description'
+        const contentProp = rawProps[contentKey]
+        contentNodes = typeof contentProp === 'function'
+          ? getSlotPropsFnRun({}, props, contentKey)
+          : contentProp
       }
 
       const hasContent = Array.isArray(contentNodes)
@@ -176,7 +178,7 @@ const InternalFloatButton = defineComponent<
         : isRenderable(contentNodes)
 
       const iconNode = getSlotPropsFnRun(slots, props, 'icon')
-      const mergedIcon = iconNode ?? props.icon ?? (!hasContent ? <FileTextOutlined /> : null)
+      const mergedIcon = iconNode ?? rawProps.icon ?? (!hasContent ? <FileTextOutlined /> : null)
 
       const tooltipSlotNodes = filterEmpty(slots.tooltip?.() ?? [])
       const tooltipNode = tooltipSlotNodes.length
@@ -220,7 +222,7 @@ const InternalFloatButton = defineComponent<
           [`${prefixCls.value}-icon-only`]: !hasContent,
         },
         contextClassName.value,
-        props.rootClass,
+        rawProps.rootClass,
         (attrs as any).class,
         mergedClassNames.value.root,
       )
@@ -244,7 +246,7 @@ const InternalFloatButton = defineComponent<
           style={[
             mergedStyles.value.root,
             contextStyle.value,
-            props.style,
+            rawProps.style,
             (attrs as any).style,
             zIndexStyle.value,
           ]}
@@ -253,12 +255,12 @@ const InternalFloatButton = defineComponent<
           size="large"
           type={mergedType.value}
           shape={mergedShape.value}
-          href={props.href}
-          target={props.target as any}
+          href={rawProps.href}
+          target={rawProps.target as any}
           icon={mergedIcon ? () => mergedIcon : undefined}
-          htmlType={props.htmlType as ButtonHTMLType | undefined}
-          aria-label={props.ariaLabel}
-          disabled={props.disabled}
+          htmlType={rawProps.htmlType as ButtonHTMLType | undefined}
+          aria-label={rawProps.ariaLabel}
+          disabled={rawProps.disabled}
           _skipSemantic
           onClick={(e: MouseEvent) => emit('click', e)}
           onMouseenter={(e: MouseEvent) => emit('mouseenter', e)}

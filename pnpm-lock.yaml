@@ -294,9 +294,6 @@ catalogs:
     stylis:
       specifier: ^4.4.0
       version: 4.4.0
-    throttle-debounce:
-      specifier: ^5.0.2
-      version: 5.0.2
     tslib:
       specifier: ^2.8.1
       version: 2.8.1
@@ -343,9 +340,6 @@ catalogs:
     '@types/testing-library__jest-dom':
       specifier: ^6.0.0
       version: 6.0.0
-    '@types/throttle-debounce':
-      specifier: ^5.0.2
-      version: 5.0.2
   vc:
     '@v-c/async-validator':
       specifier: ^1.0.3
@@ -354,92 +348,92 @@ catalogs:
       specifier: ^1.1.8
       version: 1.1.8
     '@v-c/checkbox':
-      specifier: ^1.0.3
-      version: 1.0.3
-    '@v-c/collapse':
       specifier: ^1.0.4
       version: 1.0.4
+    '@v-c/collapse':
+      specifier: ^1.0.5
+      version: 1.0.5
     '@v-c/color-picker':
-      specifier: ^1.1.0
-      version: 1.1.0
-    '@v-c/dialog':
-      specifier: ^1.2.4
-      version: 1.2.4
-    '@v-c/drawer':
-      specifier: ^1.0.10
-      version: 1.0.10
-    '@v-c/dropdown':
       specifier: ^1.1.2
       version: 1.1.2
+    '@v-c/dialog':
+      specifier: ^1.2.5
+      version: 1.2.5
+    '@v-c/drawer':
+      specifier: ^1.0.11
+      version: 1.0.11
+    '@v-c/dropdown':
+      specifier: ^1.1.4
+      version: 1.1.4
     '@v-c/image':
-      specifier: ^1.1.6
-      version: 1.1.6
+      specifier: ^1.1.7
+      version: 1.1.7
     '@v-c/input-number':
-      specifier: ^1.2.2
-      version: 1.2.2
+      specifier: ^1.2.4
+      version: 1.2.4
     '@v-c/listy':
-      specifier: ^1.2.2
-      version: 1.2.2
+      specifier: ^1.2.3
+      version: 1.2.3
     '@v-c/mentions':
-      specifier: ^1.3.1
-      version: 1.3.1
+      specifier: ^1.3.2
+      version: 1.3.2
     '@v-c/menu':
-      specifier: ^1.4.9
-      version: 1.4.9
+      specifier: ^1.4.10
+      version: 1.4.10
     '@v-c/mutate-observer':
       specifier: ^1.0.4
       version: 1.0.4
     '@v-c/pagination':
-      specifier: ^1.3.3
-      version: 1.3.3
+      specifier: ^1.3.4
+      version: 1.3.4
     '@v-c/picker':
-      specifier: ^1.7.3
-      version: 1.7.3
+      specifier: ^1.7.5
+      version: 1.7.5
     '@v-c/progress':
-      specifier: ^1.1.1
-      version: 1.1.1
+      specifier: ^1.1.2
+      version: 1.1.2
     '@v-c/qrcode':
-      specifier: ^1.0.3
-      version: 1.0.3
-    '@v-c/rate':
-      specifier: ^1.0.2
-      version: 1.0.2
-    '@v-c/segmented':
-      specifier: ^1.0.7
-      version: 1.0.7
-    '@v-c/select':
-      specifier: ^1.3.5
-      version: 1.3.5
-    '@v-c/slick':
       specifier: ^1.0.4
       version: 1.0.4
+    '@v-c/rate':
+      specifier: ^1.0.3
+      version: 1.0.3
+    '@v-c/segmented':
+      specifier: ^1.0.8
+      version: 1.0.8
+    '@v-c/select':
+      specifier: ^1.3.6
+      version: 1.3.6
+    '@v-c/slick':
+      specifier: ^1.0.5
+      version: 1.0.5
     '@v-c/slider':
-      specifier: ^1.1.7
-      version: 1.1.7
+      specifier: ^1.1.8
+      version: 1.1.8
     '@v-c/steps':
-      specifier: ^1.0.7
-      version: 1.0.7
+      specifier: ^1.0.8
+      version: 1.0.8
     '@v-c/switch':
-      specifier: ^1.0.2
-      version: 1.0.2
+      specifier: ^1.0.3
+      version: 1.0.3
     '@v-c/table':
-      specifier: ^1.3.8
-      version: 1.3.8
+      specifier: ^1.3.10
+      version: 1.3.10
     '@v-c/tabs':
       specifier: ^1.4.6
       version: 1.4.6
     '@v-c/textarea':
-      specifier: ^1.2.2
-      version: 1.2.2
+      specifier: ^1.2.3
+      version: 1.2.3
     '@v-c/tooltip':
-      specifier: ^1.1.5
-      version: 1.1.5
+      specifier: ^1.1.6
+      version: 1.1.6
     '@v-c/tour':
-      specifier: ^1.1.7
-      version: 1.1.7
+      specifier: ^1.1.8
+      version: 1.1.8
     '@v-c/tree':
-      specifier: ^1.2.7
-      version: 1.2.7
+      specifier: ^1.2.8
+      version: 1.2.8
     '@v-c/tree-select':
       specifier: ^1.1.4
       version: 1.1.4
@@ -447,16 +441,16 @@ catalogs:
       specifier: ^1.1.3
       version: 1.1.3
     '@v-c/virtual-list':
-      specifier: ^1.1.8
-      version: 1.1.8
+      specifier: ^1.1.9
+      version: 1.1.9
 
 overrides:
-  '@v-c/input': ^1.3.3
-  '@v-c/notification': ^2.0.8
+  '@v-c/input': ^1.3.4
+  '@v-c/notification': ^2.0.9
   '@v-c/portal': ^1.0.9
   '@v-c/resize-observer': ^1.1.5
-  '@v-c/trigger': ^1.1.9
-  '@v-c/util': ^1.4.4
+  '@v-c/trigger': ^1.1.10
+  '@v-c/util': ^1.4.5
   vite: ^8.3.0
 
 importers:
@@ -507,11 +501,11 @@ importers:
         specifier: ^1.1.5
         version: 1.1.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/trigger':
-        specifier: ^1.1.9
-        version: 1.1.9(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.1.10
+        version: 1.1.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/util':
-        specifier: ^1.4.4
-        version: 1.4.4(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.4.5
+        version: 1.4.5(vue@3.5.42(typescript@5.9.3))
       '@vitejs/plugin-vue':
         specifier: catalog:dev
         version: 6.0.8(vite@8.3.0(@types/node@25.9.6)(esbuild@0.28.1)(jiti@2.7.0)(less@4.9.1)(terser@5.44.1)(tsx@4.23.13)(yaml@2.9.0))(vue@3.5.42(typescript@5.9.3))
@@ -658,7 +652,7 @@ importers:
         version: 0.5.0(vue@3.5.42(typescript@5.9.3))
       '@v-c/mentions':
         specifier: catalog:vc
-        version: 1.3.1(vue@3.5.42(typescript@5.9.3))
+        version: 1.3.2(vue@3.5.42(typescript@5.9.3))
       '@vue/compiler-sfc':
         specifier: catalog:docs
         version: 3.5.42
@@ -845,115 +839,115 @@ importers:
         version: 1.1.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/checkbox':
         specifier: catalog:vc
-        version: 1.0.3(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/collapse':
         specifier: catalog:vc
-        version: 1.0.4(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/color-picker':
         specifier: catalog:vc
-        version: 1.1.0(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.2(vue@3.5.42(typescript@5.9.3))
       '@v-c/dialog':
         specifier: catalog:vc
-        version: 1.2.4(vue@3.5.42(typescript@5.9.3))
+        version: 1.2.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/drawer':
         specifier: catalog:vc
-        version: 1.0.10(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.11(vue@3.5.42(typescript@5.9.3))
       '@v-c/dropdown':
         specifier: catalog:vc
-        version: 1.1.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/image':
         specifier: catalog:vc
-        version: 1.1.6(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.7(vue@3.5.42(typescript@5.9.3))
       '@v-c/input':
-        specifier: ^1.3.3
-        version: 1.3.3(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.3.4
+        version: 1.3.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/input-number':
         specifier: catalog:vc
-        version: 1.2.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.2.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/listy':
         specifier: catalog:vc
-        version: 1.2.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.2.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/mentions':
         specifier: catalog:vc
-        version: 1.3.1(vue@3.5.42(typescript@5.9.3))
+        version: 1.3.2(vue@3.5.42(typescript@5.9.3))
       '@v-c/menu':
         specifier: catalog:vc
-        version: 1.4.9(vue@3.5.42(typescript@5.9.3))
+        version: 1.4.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/mutate-observer':
         specifier: catalog:vc
         version: 1.0.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/notification':
-        specifier: ^2.0.8
-        version: 2.0.8(vue@3.5.42(typescript@5.9.3))
+        specifier: ^2.0.9
+        version: 2.0.9(vue@3.5.42(typescript@5.9.3))
       '@v-c/pagination':
         specifier: catalog:vc
-        version: 1.3.3(vue@3.5.42(typescript@5.9.3))
+        version: 1.3.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/picker':
         specifier: catalog:vc
-        version: 1.7.3(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))
+        version: 1.7.5(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))
       '@v-c/progress':
         specifier: catalog:vc
-        version: 1.1.1(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.2(vue@3.5.42(typescript@5.9.3))
       '@v-c/qrcode':
         specifier: catalog:vc
-        version: 1.0.3(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/rate':
         specifier: catalog:vc
-        version: 1.0.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer':
         specifier: ^1.1.5
         version: 1.1.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/segmented':
         specifier: catalog:vc
-        version: 1.0.7(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/select':
         specifier: catalog:vc
-        version: 1.3.5(vue@3.5.42(typescript@5.9.3))
+        version: 1.3.6(vue@3.5.42(typescript@5.9.3))
       '@v-c/slick':
         specifier: catalog:vc
-        version: 1.0.4(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/slider':
         specifier: catalog:vc
-        version: 1.1.7(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/steps':
         specifier: catalog:vc
-        version: 1.0.7(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/switch':
         specifier: catalog:vc
-        version: 1.0.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.0.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/table':
         specifier: catalog:vc
-        version: 1.3.8(vue@3.5.42(typescript@5.9.3))
+        version: 1.3.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/tabs':
         specifier: catalog:vc
         version: 1.4.6(vue@3.5.42(typescript@5.9.3))
       '@v-c/textarea':
         specifier: catalog:vc
-        version: 1.2.2(vue@3.5.42(typescript@5.9.3))
+        version: 1.2.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/tooltip':
         specifier: catalog:vc
-        version: 1.1.5(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.6(vue@3.5.42(typescript@5.9.3))
       '@v-c/tour':
         specifier: catalog:vc
-        version: 1.1.7(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/tree':
         specifier: catalog:vc
-        version: 1.2.7(vue@3.5.42(typescript@5.9.3))
+        version: 1.2.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/tree-select':
         specifier: catalog:vc
         version: 1.1.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/trigger':
-        specifier: ^1.1.9
-        version: 1.1.9(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.1.10
+        version: 1.1.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/upload':
         specifier: catalog:vc
         version: 1.1.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/util':
-        specifier: ^1.4.4
-        version: 1.4.4(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.4.5
+        version: 1.4.5(vue@3.5.42(typescript@5.9.3))
       '@v-c/virtual-list':
         specifier: catalog:vc
-        version: 1.1.8(vue@3.5.42(typescript@5.9.3))
+        version: 1.1.9(vue@3.5.42(typescript@5.9.3))
       '@vueuse/core':
         specifier: catalog:prod
         version: 14.4.0(vue@3.5.42(typescript@5.9.3))
@@ -966,13 +960,7 @@ importers:
       scroll-into-view-if-needed:
         specifier: catalog:prod
         version: 3.1.0
-      throttle-debounce:
-        specifier: catalog:prod
-        version: 5.0.2
     devDependencies:
-      '@types/throttle-debounce':
-        specifier: catalog:types
-        version: 5.0.2
       '@v-c/portal':
         specifier: ^1.0.9
         version: 1.0.9(vue@3.5.42(typescript@5.9.3))
@@ -989,8 +977,8 @@ importers:
         specifier: catalog:prod
         version: 0.7.5
       '@v-c/util':
-        specifier: ^1.4.4
-        version: 1.4.4(vue@3.5.42(typescript@5.9.3))
+        specifier: ^1.4.5
+        version: 1.4.5(vue@3.5.42(typescript@5.9.3))
       csstype:
         specifier: catalog:prod
         version: 3.2.3
@@ -3006,9 +2994,6 @@ packages:
     resolution: {integrity: sha512-bnreXCgus6IIadyHNlN/oI5FfX4dWgvGhOPvpr7zzCYDGAPIfvyIoAozMBINmhmsVuqV0cncejF2y5KC7ScqOg==}
     deprecated: This is a stub types definition. @testing-library/jest-dom provides its own type definitions, so you do not need this installed.
 
-  '@types/throttle-debounce@5.0.2':
-    resolution: {integrity: sha512-pDzSNulqooSKvSNcksnV72nk8p7gRqN8As71Sp28nov1IgmPKWbOEIwAWvBME5pPTtaXJAvG3O4oc76HlQ4kqQ==}
-
   '@types/tough-cookie@4.0.5':
     resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
 
@@ -3221,68 +3206,63 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/checkbox@1.0.3':
-    resolution: {integrity: sha512-Wob3LXSt5UqFVVJIOYinCyyq4utzELV1VeCgx+wWWljJYprk5bP22tYFyw29JugYDj+3SRbcMAjB8opMmjqSmQ==}
+  '@v-c/checkbox@1.0.4':
+    resolution: {integrity: sha512-WvX96w6yq3DzbwF7TiHoezkrc39Dj9NPrbepXIpSp1h9fZYNgv5ALJ1TO3+uoffK70EAtfh7FNraDUwupJpcNA==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/collapse@1.0.4':
-    resolution: {integrity: sha512-87JWmQj3ZgqzNkiX/TFzbRYWp556QHTEwEFWz6otvuH/p2IofpEgkbwsSKEnBOoyE8JwWPii3KfNiVjO34qc9A==}
+  '@v-c/collapse@1.0.5':
+    resolution: {integrity: sha512-xoNOW+1AjlksdYBonmNYXrkDtaHfmQmjNqJDZMEGE63FQR7ZJNEceDHy/a0RjjOxIG/KtHw/1KtvhJ6sPvSQYw==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/color-picker@1.1.0':
-    resolution: {integrity: sha512-220RnidM0hm6NuMEMfKKGeRlxruLP9IZN/Yp2NdUhSM7evcjZTMWZiEk3RI1S2YlETuWBWY4SHHdu9hDGgNc3w==}
+  '@v-c/color-picker@1.1.2':
+    resolution: {integrity: sha512-K/rJmMLLMBkhf2DV9+UJHiXFZ5mXxqkE6ma7gkpHzobiIHISmX1pMcytQgLBew/jK1xzK2bKFHljMNzg51BRdA==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/dialog@1.2.4':
-    resolution: {integrity: sha512-UpT5YIB9K0VuGcGxp0b61uV9+jeQZZmIUPlPKnMHk/lh6GFNHdrxt886EOBZHCUQe0O6M1cUcMd7qI7+9AIUvQ==}
+  '@v-c/dialog@1.2.5':
+    resolution: {integrity: sha512-w6YDlHROMpAYb1wl7d/a4a3c+wrBXqdrBOadG6dP6yxNAip6g9tIyxBC2iXJLWI/WfukrWfa7WFGhKIz+QrI+Q==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/drawer@1.0.10':
-    resolution: {integrity: sha512-3htiremo3hG7dbNVrtFOs3shCohUmA4CiRG9XVvW3NkogSp5ygs3r/imQeoUtiAa9XpQkq9ezj1HCjxriYzWpA==}
+  '@v-c/drawer@1.0.11':
+    resolution: {integrity: sha512-MtjMq69tmC7RIQukpcsYFa7Ksc4GUKJyC/xNk9xKvjgPb/AdGKf5C31IURY6laxDhV2j29s2VH+yHps7T6dZhg==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/dropdown@1.1.2':
-    resolution: {integrity: sha512-D/OSH/YOHn4kWVp5XjZw8uIs+WUIoPHGwo0NBmllOITGK5IbJHCJL97B9Ds57WKuKGkYOduhJTv2HAUf1JoUbA==}
+  '@v-c/dropdown@1.1.4':
+    resolution: {integrity: sha512-aH8yfyUazHGh+LbpAAPXAYqg3n4zd/7wkW6i5TUQuqf8zyOBw1Dyo3mW4CPBKxGCK+jhZJMKfBXm0BlVwSeM9w==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/image@1.1.6':
-    resolution: {integrity: sha512-23P+6nYfLXQnsv6iFBIDSBM5ltzI/2P8NCJlkMYQU5SvIzkRiaNlzQpSICs1nyAO8WpUZcYzXsTp1jCVxtBSFQ==}
+  '@v-c/image@1.1.7':
+    resolution: {integrity: sha512-/hSXK2nnscP+DBPbhvVS3romzmilYX0omiOM93P/tphowcfEWthD19IbyxgtLOLyh04jy56yC07fppb9MaUGIw==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/input-number@1.2.2':
-    resolution: {integrity: sha512-InUgJdwS2Bxe3wyZPSzSD3Ky4nbhmzKuv6ij/xkhS93JbiCM/F0IWmRjGUnC8Zpu7DBfGA8e6VPWm2uNGuP3PA==}
+  '@v-c/input-number@1.2.4':
+    resolution: {integrity: sha512-tbuDBZLi05HlLxpSEEzkLLFK0YKkfqXKGMfxwC6pKD3Cn3OwIMmiJhDaajwDCSl9KZ98DY6NqzA7H3kR5UiFXw==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/input@1.3.3':
-    resolution: {integrity: sha512-zUaGdc79NDwKer3UOVNjs6nP/dBvZeAQUUDhpZgYqQsqW1WvCB5KKYKEg4sGVqEMOZFXZAPzs3lCSx/OPUoG0w==}
+  '@v-c/input@1.3.4':
+    resolution: {integrity: sha512-fCUL2NI9WA3TQPRpKivVZ1IXokFIYecDtByZizSwvO1INgQrZo9YiAe+jqSB4o03bl3IZFA6D/00ZLhUw1V2HA==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/listy@1.2.2':
-    resolution: {integrity: sha512-f/L782qeniGTaOPg4LetYx+kKwrU5aAMD27T5uVtM8NX8169+7TbcDKDoM9uJUCF1Tf6HcinXgULtC6QxyD7Tw==}
+  '@v-c/listy@1.2.3':
+    resolution: {integrity: sha512-Bmlmik4l4gj38lhOFLNRhFoOJOW4uugJ1IV3M11IWWv/Icg7EDuMnFAVDVyZNo+UibNkWtFlqKPCiDibGKVPQQ==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/mentions@1.3.1':
-    resolution: {integrity: sha512-DyYhRQuxLdRDDkoWK5FSTR8eKHfMy/4V3E5NGOgpEgkjMZkUbWWyYORfFtf9LylBujVS3ZhHMRIzhCQvX3F7DQ==}
+  '@v-c/mentions@1.3.2':
+    resolution: {integrity: sha512-k9cTyOnfC6LmjRR9a6ZJ4N1pIetTGVkfY7fHCMe/hwlWL/+aePIJqD0VVAAwxB30xo0WkpFremIpPFotaTY1mg==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/menu@1.4.8':
-    resolution: {integrity: sha512-FGjs0Ljfer0mPZScQgTxGzR5I45wRNPIdXxj6pxDZQbganrAXot0ikjQQKQ/4V59u1Wl2pai4/DSmkvLk/67WQ==}
-    peerDependencies:
-      vue: ^3.0.0
-
-  '@v-c/menu@1.4.9':
-    resolution: {integrity: sha512-CKEnS72Q3IYw+9tBC7IeMA1ccdZ/+CeqgcLhzl3FYlhQtJfVHjkg8Xh1XupzEjwSalA4IrsGaes4Z1JyH2bm+Q==}
+  '@v-c/menu@1.4.10':
+    resolution: {integrity: sha512-7wQLd5QX61+XvprpWh6/hH5QwxVEocLViChMXK0BIeUpx+G/u2Mjs5mdAIZPCOd1BR21CptYkY0iFOY1vuZjsg==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3294,8 +3274,8 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/notification@2.0.8':
-    resolution: {integrity: sha512-L9VfG7/hdTX9i624+N86UkJphabwbLySWjy0oJEruwkOzw8WCwag/h9F/+DBrv1hmfjy6DCB5WShuIa1HmPzrQ==}
+  '@v-c/notification@2.0.9':
+    resolution: {integrity: sha512-KOEOZRvWAzQC9vBq6XIX4UXLrdqMf0vmj4MnnMkOREpiEWC9CqzP2tqAi4dg6SUbDivmFCFPpqLBBlnW6G0G3w==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3304,13 +3284,18 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/pagination@1.3.3':
-    resolution: {integrity: sha512-ytyhg7e9H4pE1FjNeGpYFXgfSp+ay0rrp5442ZNsVK7z72HpT43nkw2c67zsHtEri6CiAFr0+1n0lLhzs8x6XA==}
+  '@v-c/overflow@1.1.4':
+    resolution: {integrity: sha512-lhTdrra75lDaHolkiZtTY8rB7TWvAy5Opf3W3XdFghh3k3EuUokjPdpnuGy19qr+QhhtVMdRtxd8IjuqmSZO+A==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/picker@1.7.3':
-    resolution: {integrity: sha512-UqiLaleJjRr1qWYPmDEimmP1ZXD8+mIfpyPJXyhKxlSks4A+3MLR76+lo74kN48Ee3kduEXdAK7JHtALyYx9Dw==}
+  '@v-c/pagination@1.3.4':
+    resolution: {integrity: sha512-3knzLnO/vBswk3vz3LB2qHa1ljnteBjaLJyS+GqDIjk98q+ONiANWd87WyuMwZsnabrkd6v70Ca/hY0tTljdHQ==}
+    peerDependencies:
+      vue: ^3.0.0
+
+  '@v-c/picker@1.7.5':
+    resolution: {integrity: sha512-tj2Iq4cJrQvqLOuMBOl4zY0m3hkeltQOlSJHUAicLm8M3+nXb8jfU0Ad6zi/hdw1ForLkdQFttb8J+Ib4jKkYQ==}
     peerDependencies:
       date-fns: '>= 2.x'
       dayjs: '>= 1.x'
@@ -3332,18 +3317,18 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/progress@1.1.1':
-    resolution: {integrity: sha512-5yfw8zqlu7KYzT6hZaDkHUBt2d802ftc997fLfFYSypX7xUSii1abRy25N16yd/+F3R2qEmf7AxY4ec9PT7Zfw==}
+  '@v-c/progress@1.1.2':
+    resolution: {integrity: sha512-u2m4QXl/L1UXr3F6KxkxXogUxcI3fxUwQdLi5uIcC+SglgcrhGY5GbqG2y99brwR+7OuwVXzAxkWhLyCn1m6Ow==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/qrcode@1.0.3':
-    resolution: {integrity: sha512-YA0pXSbLmYO9Mo72aIS1xqqqssLFAlEKLTs9FyVryihXGdDWkTZo9KkBpl48bhJ8jkFHgBdS/rgPoGdDU57cWw==}
+  '@v-c/qrcode@1.0.4':
+    resolution: {integrity: sha512-wsLAwb7nLthI+CiS9gvzKGW6AZXXKaFvRu5PIVJKIBBVTWvk2FO2E4pEVY9sTdFyWVu9G9K9VJSYiMaqhssdww==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/rate@1.0.2':
-    resolution: {integrity: sha512-9QfdBV/cEG1AtDIpi+oCJ3B3Ts7gmHRU/KpGtDnDm3he8sx4lcGn4FMx0qo4OGx7M+xutTejX4cSbg7FtP1jbA==}
+  '@v-c/rate@1.0.3':
+    resolution: {integrity: sha512-k0+BnB1qkvt0SV+5yWTRLyrQVIbsg2tiF/jyYvnWEpkXFxtI5SR6+FqxSje1kBblwO3cz518EcoespHRdRcIpg==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3355,23 +3340,23 @@ packages:
   '@v-c/resolve-types@0.0.4':
     resolution: {integrity: sha512-bgPP8y+YadWnz8qBvWGNSN/Ip9VFMYPGKsnArGvak0PLHKqLQFfL1xrnm3Nka8GO9y6FxtDBmsA6hyNuaaQsiQ==}
 
-  '@v-c/segmented@1.0.7':
-    resolution: {integrity: sha512-kH5wBQCx8dT9hrxPo2k03BqigCSJK6U7yAYE+0IsPD3SlJTBMfCunAiNy3+8DkcjTtys/69hm7vco92MYGsEZg==}
+  '@v-c/segmented@1.0.8':
+    resolution: {integrity: sha512-D+6JS806t4F0XXrC3ME9jwY5B9oVTScr1AFaE3L4eGHs1e/jqY3m15QNwbNGzAlEvVn1vUJ98iuQFYzFCDs8Og==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/select@1.3.5':
-    resolution: {integrity: sha512-B3P7v0VrPYwg54oVj3pwyeesfAh0gJ4X+YMRrG0SDstpKl6y/rmcbd8LFxekVH7sKhuZwY7Q/TsyfbZVKW5f/g==}
+  '@v-c/select@1.3.6':
+    resolution: {integrity: sha512-fIbiVxlgZGYivYA//HI+RLlkNpn34l7ecsRBcVkA/IzDSdYIARY4175bJfljV7PdzahQKgVjK3PUuzVbDmaSWw==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/slick@1.0.4':
-    resolution: {integrity: sha512-5DO0Au6OwTze8CgzrmrmEah/ndjc9S2yXSZj6nZddgtK8TB6JO6scgpfFSNGm90WRuoAQ3MbjyBJ3ydzeVeWuw==}
+  '@v-c/slick@1.0.5':
+    resolution: {integrity: sha512-A2KN7Erl9A3t5xvOAdl02l+qNGA6bhtzCQZW0Hx+Z67uG/iU7WeDGYt5d3xCPOp/Aa2hjclyJqC+FiCQ8jG4Ww==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/slider@1.1.7':
-    resolution: {integrity: sha512-rsrGZgnc3gcioI4qrseudfBrbE/U+UnM8oisxRPC4MUdCNJyuj7qDmJHXj9Ev1laZAKqOdy+NdLfD12/dA3twg==}
+  '@v-c/slider@1.1.8':
+    resolution: {integrity: sha512-FA2BN49ey2hOhGz+OGYdii36JSbXHJZoGIj/ODalt7RLGgA23Z4V+KPHKJAISj+LiRN/RuPLZ/YpCCbJyEQBNA==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3380,13 +3365,23 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
+  '@v-c/steps@1.0.8':
+    resolution: {integrity: sha512-JAefZsDw+zHnZV4uHe7iqdZ0UYFCC+z4V3wMzS3FBhHPLWzpch9pfqWo5vjd5qATefcpWy9duu4/VsPFr2QTlw==}
+    peerDependencies:
+      vue: ^3.0.0
+
   '@v-c/switch@1.0.2':
     resolution: {integrity: sha512-WDuDgZcwv93BDWQgV+blxvdUuNOmfkCCGSFFs3/Q6t6a6OYqCblenu0ydnP+UMHJowSwu4NZ6fTnSvvkI80DzQ==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/table@1.3.8':
-    resolution: {integrity: sha512-UlWMyEbVBLHhBddkuUqK+kPtTwyAHMosa7nV/Q62EkgH0bsMBLjU2tWk7BAmFLcUBLE4bAm8vKLv+TdHTH4mpw==}
+  '@v-c/switch@1.0.3':
+    resolution: {integrity: sha512-o69YM9G+1CEm/DZINM2EpxD6xrDfk8ZphVwh3iBTtKfgfBdh8Vi/3bD9itQgStvldy4F6+eTNsfLgh0LtwtVdQ==}
+    peerDependencies:
+      vue: ^3.0.0
+
+  '@v-c/table@1.3.10':
+    resolution: {integrity: sha512-A3a7exas6dBA0DMUieVnnywhvWFoYeQ9xV6cDIdPAzMeqxkh+PVYZw33qCU1sZYPu1GN5OGgT7uvqJr+RzQCrw==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3395,18 +3390,18 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/textarea@1.2.2':
-    resolution: {integrity: sha512-atxVOb68OKUQpYRKvxfyHn+6NPDxXo057deBEEPupvNma765igDW+/TetfIHM7GDu9wVe2vqpgWK1guqnujmQQ==}
+  '@v-c/textarea@1.2.3':
+    resolution: {integrity: sha512-wVfuQJnY46bX8vYgPWdUwE1t2vBIaOtOFEMSDEL8Gos6rcZtxaSckYhX7HBYS21I7ZreLTyIhcudnziQxOi5/g==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/tooltip@1.1.5':
-    resolution: {integrity: sha512-AWq+MPU5p7NwyP4eqZ82O6AqhKHVmLgET/6jCZPfFll1tJUlTyrw/yNic6lb6mT9bdGSxYziip6dmoauM3E/+Q==}
+  '@v-c/tooltip@1.1.6':
+    resolution: {integrity: sha512-nVtQ5zDCzsOoDfOyLHc0vVAnk6rPjzqQdOWNXJBYeuSLGcQH7UJ2ecrx8biU2JeNnNbu+M1Q8Gv57Fp5S1JU4Q==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/tour@1.1.7':
-    resolution: {integrity: sha512-z36gN59ZcUsVUkPS5nbHG+Are8qfo2cEHoaMkFQxsJGvaCK9vX3HOKs0RpXj3ugKbhcHDpwXc01HvWhfd1UVuw==}
+  '@v-c/tour@1.1.8':
+    resolution: {integrity: sha512-bq3D714jNwo/6tZHGrwzs5ywuaS097h7nsz9ZhUd52x8gpBf0ax8A4wp3EWFCuJ0lztRaEzeBguvY6zshWsv1w==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3415,13 +3410,13 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/tree@1.2.7':
-    resolution: {integrity: sha512-PxTovZ6qJvfdXRWa2Z/eWv8BKlILtLGY8LloAQLQ7xTVElRSaFRgIgHlDo/4rWW547FbtUbEMV3khWJcZzHy5A==}
+  '@v-c/tree@1.2.8':
+    resolution: {integrity: sha512-P0qFESzqdBktsinRqAzCMFQZDNmKC4es1hFivdjiYulkONUCLbZjX0vhliyNLax2NmoAu15vlnU/MqYL5XJMCg==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/trigger@1.1.9':
-    resolution: {integrity: sha512-fjM8KsE79usd7V6dJ+3hv2UwnTQqBq8rh3Zv3SHh04SXlMmIwmzBEFCN8tdwpTRa94QlDh646fzQt0OLIfxtJg==}
+  '@v-c/trigger@1.1.10':
+    resolution: {integrity: sha512-4nVdf/POOG2L+efaEWKe5kRw/Pbn/P/bxFWQwQ+ROJ2zAX0ExqkckTR6G5ceUeL40OdcHPWLhcnFNVeMG1bm+Q==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -3430,13 +3425,13 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/util@1.4.4':
-    resolution: {integrity: sha512-V06qwsCE4GZ7OtrQ486MwPVNlYEzNnv7ST/v2gBa0UPahuR/UoMUaOC0bk+zRDE1wXCCEuatKnP+K/rs3Kd2oA==}
+  '@v-c/util@1.4.5':
+    resolution: {integrity: sha512-PbsAXG97MiejJKuTCbjtCrXL2LghKOzg6GqsYEceSpMH3Y+ZSYY/p+Ybl5YmFHLQtFPuBcutAtEDSv9U/D7rAA==}
     peerDependencies:
       vue: ^3.0.0
 
-  '@v-c/virtual-list@1.1.8':
-    resolution: {integrity: sha512-rRruWv7p7und70xfH0fQJdTRDQ7KG1PWKvI3yauziywkKWcmngdgyl+o5BKFx/6+aLu+CyV6AqHC2qFcRpm8Zg==}
+  '@v-c/virtual-list@1.1.9':
+    resolution: {integrity: sha512-CORgsXZuAxQSJVOb6zxuf/Ikg99lQckw6lEK7IEal9mLfjYdVsICJnYYo3QjsIltrrkboE/OtWRsDnREk3wbkg==}
     peerDependencies:
       vue: ^3.0.0
 
@@ -7152,7 +7147,7 @@ snapshots:
     dependencies:
       '@emotion/hash': 0.8.0
       '@emotion/unitless': 0.7.5
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       csstype: 3.2.3
       stylis: 4.4.0
       vue: 3.5.42(typescript@5.9.3)
@@ -7210,7 +7205,7 @@ snapshots:
     dependencies:
       '@ant-design/colors': 7.2.1
       '@ant-design/icons-svg': 4.5.0
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@antdv-next/img-crop@0.0.2(antdv-next@1.3.7(vue@3.5.42(typescript@5.9.3)))(vue@3.5.42(typescript@5.9.3))':
@@ -8922,8 +8917,6 @@ snapshots:
     dependencies:
       '@testing-library/jest-dom': 6.9.1
 
-  '@types/throttle-debounce@5.0.2': {}
-
   '@types/tough-cookie@4.0.5': {}
 
   '@types/unist@3.0.3': {}
@@ -9264,93 +9257,86 @@ snapshots:
 
   '@v-c/cascader@1.1.8(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/select': 1.3.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/tree': 1.2.7(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/select': 1.3.6(vue@3.5.42(typescript@5.9.3))
+      '@v-c/tree': 1.2.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/checkbox@1.0.3(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/checkbox@1.0.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/collapse@1.0.4(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/collapse@1.0.5(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/color-picker@1.1.0(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/color-picker@1.1.2(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@ant-design/fast-color': 3.0.1
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/dialog@1.2.4(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/dialog@1.2.5(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/drawer@1.0.10(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/drawer@1.0.11(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/dropdown@1.1.2(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/dropdown@1.1.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/image@1.1.6(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/image@1.1.7(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/input-number@1.2.2(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/input-number@1.2.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/input': 1.3.3(vue@3.5.42(typescript@5.9.3))
+      '@v-c/input': 1.3.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/mini-decimal': 1.0.3
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/input@1.3.3(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/input@1.3.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/listy@1.2.2(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/listy@1.2.3(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/virtual-list': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/virtual-list': 1.1.9(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/mentions@1.3.1(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/mentions@1.3.2(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/input': 1.3.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/menu': 1.4.8(vue@3.5.42(typescript@5.9.3))
-      '@v-c/textarea': 1.2.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/input': 1.3.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/menu': 1.4.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/textarea': 1.2.3(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/menu@1.4.8(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/menu@1.4.10(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/overflow': 1.1.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      vue: 3.5.42(typescript@5.9.3)
-
-  '@v-c/menu@1.4.9(vue@3.5.42(typescript@5.9.3))':
-    dependencies:
-      '@v-c/overflow': 1.1.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/overflow': 1.1.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/mini-decimal@1.0.3': {}
@@ -9358,58 +9344,64 @@ snapshots:
   '@v-c/mutate-observer@1.0.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/notification@2.0.8(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/notification@2.0.9(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/overflow@1.1.3(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/pagination@1.3.3(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/overflow@1.1.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      vue: 3.5.42(typescript@5.9.3)
-
-  '@v-c/picker@1.7.3(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))':
-    dependencies:
-      '@v-c/overflow': 1.1.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      vue: 3.5.42(typescript@5.9.3)
+
+  '@v-c/pagination@1.3.4(vue@3.5.42(typescript@5.9.3))':
+    dependencies:
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      vue: 3.5.42(typescript@5.9.3)
+
+  '@v-c/picker@1.7.5(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))':
+    dependencies:
+      '@v-c/overflow': 1.1.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
     optionalDependencies:
       dayjs: 1.11.23
 
   '@v-c/portal@1.0.9(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/progress@1.1.1(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/progress@1.1.2(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/qrcode@1.0.3(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/qrcode@1.0.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/rate@1.0.2(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/rate@1.0.3(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/resize-observer@1.1.5(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       resize-observer-polyfill: 1.5.1
       vue: 3.5.42(typescript@5.9.3)
 
@@ -9429,109 +9421,119 @@ snapshots:
       - '@emnapi/runtime'
       - typescript
 
-  '@v-c/segmented@1.0.7(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/segmented@1.0.8(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/select@1.3.5(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/select@1.3.6(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/overflow': 1.1.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/virtual-list': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/overflow': 1.1.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/virtual-list': 1.1.9(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/slick@1.0.4(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/slick@1.0.5(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       es-toolkit: 1.52.0
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/slider@1.1.7(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/slider@1.1.8(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/steps@1.0.7(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      vue: 3.5.42(typescript@5.9.3)
+
+  '@v-c/steps@1.0.8(vue@3.5.42(typescript@5.9.3))':
+    dependencies:
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/switch@1.0.2(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/table@1.3.8(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/switch@1.0.3(vue@3.5.42(typescript@5.9.3))':
+    dependencies:
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      vue: 3.5.42(typescript@5.9.3)
+
+  '@v-c/table@1.3.10(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/virtual-list': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/virtual-list': 1.1.9(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/tabs@1.4.6(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/dropdown': 1.1.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/menu': 1.4.9(vue@3.5.42(typescript@5.9.3))
+      '@v-c/dropdown': 1.1.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/menu': 1.4.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/overflow': 1.1.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/textarea@1.2.2(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/textarea@1.2.3(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/input': 1.3.3(vue@3.5.42(typescript@5.9.3))
+      '@v-c/input': 1.3.4(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/tooltip@1.1.5(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/tooltip@1.1.6(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/tour@1.1.7(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/tour@1.1.8(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/tree-select@1.1.4(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/select': 1.3.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/tree': 1.2.7(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/select': 1.3.6(vue@3.5.42(typescript@5.9.3))
+      '@v-c/tree': 1.2.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/tree@1.2.7(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/tree@1.2.8(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/virtual-list': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/virtual-list': 1.1.9(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/trigger@1.1.9(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/trigger@1.1.10(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/portal': 1.0.9(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@v-c/upload@1.1.3(vue@3.5.42(typescript@5.9.3))':
     dependencies:
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/util@1.4.4(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/util@1.4.5(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       vue: 3.5.42(typescript@5.9.3)
 
-  '@v-c/virtual-list@1.1.8(vue@3.5.42(typescript@5.9.3))':
+  '@v-c/virtual-list@1.1.9(vue@3.5.42(typescript@5.9.3))':
     dependencies:
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
       vue: 3.5.42(typescript@5.9.3)
 
   '@vitejs/plugin-vue-jsx@5.1.6(vite@8.3.0(@types/node@25.9.6)(esbuild@0.28.1)(jiti@2.7.0)(less@4.9.1)(terser@5.44.1)(tsx@4.23.13)(yaml@2.9.0))(vue@3.5.42(typescript@5.9.3))':
@@ -9941,42 +9943,42 @@ snapshots:
       '@antdv-next/icons': 1.1.2(vue@3.5.42(typescript@5.9.3))
       '@v-c/async-validator': 1.0.3
       '@v-c/cascader': 1.1.8(vue@3.5.42(typescript@5.9.3))
-      '@v-c/checkbox': 1.0.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/collapse': 1.0.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/color-picker': 1.1.0(vue@3.5.42(typescript@5.9.3))
-      '@v-c/dialog': 1.2.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/drawer': 1.0.10(vue@3.5.42(typescript@5.9.3))
-      '@v-c/dropdown': 1.1.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/image': 1.1.6(vue@3.5.42(typescript@5.9.3))
-      '@v-c/input': 1.3.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/input-number': 1.2.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/mentions': 1.3.1(vue@3.5.42(typescript@5.9.3))
-      '@v-c/menu': 1.4.9(vue@3.5.42(typescript@5.9.3))
+      '@v-c/checkbox': 1.0.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/collapse': 1.0.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/color-picker': 1.1.2(vue@3.5.42(typescript@5.9.3))
+      '@v-c/dialog': 1.2.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/drawer': 1.0.11(vue@3.5.42(typescript@5.9.3))
+      '@v-c/dropdown': 1.1.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/image': 1.1.7(vue@3.5.42(typescript@5.9.3))
+      '@v-c/input': 1.3.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/input-number': 1.2.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/mentions': 1.3.2(vue@3.5.42(typescript@5.9.3))
+      '@v-c/menu': 1.4.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/mutate-observer': 1.0.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/notification': 2.0.8(vue@3.5.42(typescript@5.9.3))
-      '@v-c/pagination': 1.3.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/picker': 1.7.3(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))
-      '@v-c/progress': 1.1.1(vue@3.5.42(typescript@5.9.3))
-      '@v-c/qrcode': 1.0.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/rate': 1.0.2(vue@3.5.42(typescript@5.9.3))
+      '@v-c/notification': 2.0.9(vue@3.5.42(typescript@5.9.3))
+      '@v-c/pagination': 1.3.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/picker': 1.7.5(dayjs@1.11.23)(vue@3.5.42(typescript@5.9.3))
+      '@v-c/progress': 1.1.2(vue@3.5.42(typescript@5.9.3))
+      '@v-c/qrcode': 1.0.4(vue@3.5.42(typescript@5.9.3))
+      '@v-c/rate': 1.0.3(vue@3.5.42(typescript@5.9.3))
       '@v-c/resize-observer': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/segmented': 1.0.7(vue@3.5.42(typescript@5.9.3))
-      '@v-c/select': 1.3.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/slick': 1.0.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/slider': 1.1.7(vue@3.5.42(typescript@5.9.3))
+      '@v-c/segmented': 1.0.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/select': 1.3.6(vue@3.5.42(typescript@5.9.3))
+      '@v-c/slick': 1.0.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/slider': 1.1.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/steps': 1.0.7(vue@3.5.42(typescript@5.9.3))
       '@v-c/switch': 1.0.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/table': 1.3.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/table': 1.3.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/tabs': 1.4.6(vue@3.5.42(typescript@5.9.3))
-      '@v-c/textarea': 1.2.2(vue@3.5.42(typescript@5.9.3))
-      '@v-c/tooltip': 1.1.5(vue@3.5.42(typescript@5.9.3))
-      '@v-c/tour': 1.1.7(vue@3.5.42(typescript@5.9.3))
-      '@v-c/tree': 1.2.7(vue@3.5.42(typescript@5.9.3))
+      '@v-c/textarea': 1.2.3(vue@3.5.42(typescript@5.9.3))
+      '@v-c/tooltip': 1.1.6(vue@3.5.42(typescript@5.9.3))
+      '@v-c/tour': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/tree': 1.2.8(vue@3.5.42(typescript@5.9.3))
       '@v-c/tree-select': 1.1.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/trigger': 1.1.9(vue@3.5.42(typescript@5.9.3))
+      '@v-c/trigger': 1.1.10(vue@3.5.42(typescript@5.9.3))
       '@v-c/upload': 1.1.3(vue@3.5.42(typescript@5.9.3))
-      '@v-c/util': 1.4.4(vue@3.5.42(typescript@5.9.3))
-      '@v-c/virtual-list': 1.1.8(vue@3.5.42(typescript@5.9.3))
+      '@v-c/util': 1.4.5(vue@3.5.42(typescript@5.9.3))
+      '@v-c/virtual-list': 1.1.9(vue@3.5.42(typescript@5.9.3))
       '@vueuse/core': 14.4.0(vue@3.5.42(typescript@5.9.3))
       dayjs: 1.11.23
       es-toolkit: 1.45.1

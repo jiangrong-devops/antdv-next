@@ -1,12 +1,12 @@
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { Breakpoint, ScreenSizeMap } from '../_util/responsiveObserver'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import type { ComponentBaseProps } from '../config-provider/context'
 import type { AvatarSize } from './AvatarContext'
 import ResizeObserver from '@v-c/resize-observer'
 import { clsx } from '@v-c/util'
 import { filterEmpty } from '@v-c/util/dist/props-util'
-import { computed, defineComponent, isVNode, nextTick, onMounted, shallowRef, watch } from 'vue'
+import { computed, defineComponent, isVNode, nextTick, onMounted, shallowRef, toRaw, watch } from 'vue'
 import { getAttrStyleAndClass } from '../_util/hooks'
 import { isRenderable } from '../_util/is'
 import { matchScreen, responsiveArray } from '../_util/responsiveObserver'
@@ -45,11 +45,11 @@ export interface AvatarProps extends ComponentBaseProps,
   onError?: () => boolean
 }
 
-export interface AvatarEmits {
+export type AvatarEmits = EmitsMap<{
   click: (e: MouseEvent) => void
 
   // error: () => boolean
-}
+}>
 export interface AvatarEmitsProps {
   onClick?: AvatarEmits['click']
 }
@@ -150,6 +150,7 @@ const Avatar = defineComponent<
     const rootCls = useCSSVarCls(prefixCls)
     const [hashId, cssVarCls] = useStyle(prefixCls, rootCls)
     return () => {
+      const rawProps = toRaw(props)
       const children = filterEmpty(slots?.default?.() ?? [])
       const icon = getSlotPropsFnRun(slots, props, 'icon')
       const hasIcon = isRenderable(icon)
@@ -160,7 +161,7 @@ const Avatar = defineComponent<
         srcSet,
         crossOrigin,
         alt,
-      } = props
+      } = rawProps
 
       const responsiveSizeStyleFn = () => {
         if (typeof size.value !== 'object') {

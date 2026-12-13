@@ -1,7 +1,7 @@
 import type { SlotsType } from 'vue'
-import type { VueNode } from '../_util/type'
+import type { EmitsMap, VueNode } from '../_util/type'
 import { SearchOutlined } from '@antdv-next/icons'
-import { defineComponent } from 'vue'
+import { defineComponent, toRaw } from 'vue'
 import Input from '../input/Input'
 
 export interface TransferSearchProps extends
@@ -13,10 +13,10 @@ export interface TransferSearchProps extends
   disabled?: boolean
 }
 
-export interface TransferSearchEmits {
+export type TransferSearchEmits = EmitsMap<{
   change: (e: Event) => void
   clear: () => void
-}
+}>
 
 export interface TransferSearchEmitsProps {
   onChange?: TransferSearchEmits['change']
@@ -43,17 +43,20 @@ const Search = defineComponent<
       }
     }
 
-    return () => (
-      <Input
-        placeholder={props.placeholder || ''}
-        class={props.prefixCls}
-        value={props.value}
-        onChange={handleChange}
-        disabled={props.disabled}
-        allowClear
-        prefix={slots?.prefix?.() ?? <SearchOutlined />}
-      />
-    )
+    return () => {
+      const rawProps = toRaw(props)
+      return (
+        <Input
+          placeholder={rawProps.placeholder || ''}
+          class={rawProps.prefixCls}
+          value={rawProps.value}
+          onChange={handleChange}
+          disabled={rawProps.disabled}
+          allowClear
+          prefix={slots?.prefix?.() ?? <SearchOutlined />}
+        />
+      )
+    }
   },
   {
     name: 'ATransferSearch',

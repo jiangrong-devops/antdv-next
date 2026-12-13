@@ -1,13 +1,14 @@
 import type { SliderProps as VcSliderProps } from '@v-c/slider'
 import type { App, CSSProperties, SlotsType } from 'vue'
 import type { Orientation, SemanticClassNamesType, SemanticStylesType } from '../_util/hooks'
+import type { EmitsMap } from '../_util/type'
 import type { TooltipPlacement, TriggerCommonApi } from '../tooltip'
 import VcSlider from '@v-c/slider'
 import { clsx } from '@v-c/util'
 import useDelayState from '@v-c/util/dist/hooks/useDelayState'
 import raf from '@v-c/util/dist/raf'
 import { omit } from 'es-toolkit/compat'
-import { cloneVNode, computed, defineComponent, onMounted, onUnmounted, shallowRef } from 'vue'
+import { cloneVNode, computed, defineComponent, onMounted, onUnmounted, shallowRef, toRaw } from 'vue'
 import {
   getAttrStyleAndClass,
   useMergeSemantic,
@@ -133,11 +134,11 @@ export interface SliderInternalProps extends SliderBaseProps,
   railStyle?: CSSProperties
 }
 
-export interface SliderEmits {
+export type SliderEmits = EmitsMap<{
   'change': (value: any) => void
   'update:value': (value: any) => void
   'changeComplete': (value: any) => void
-}
+}>
 export interface SliderEmitsProps {
   onChange?: SliderEmits['change']
   'onUpdate:value'?: SliderEmits['update:value']
@@ -262,8 +263,9 @@ const Slider = defineComponent<
       blur: () => sliderRef.value?.blur?.(),
     })
     return () => {
+      const rawProps = toRaw(props)
       const { className, style, restAttrs } = getAttrStyleAndClass(attrs)
-      const { rootClass, tooltip, range } = props
+      const { rootClass, tooltip, range } = rawProps
       const tooltipProps: SliderTooltipProps = {
         ...tooltip,
       }
@@ -287,7 +289,7 @@ const Slider = defineComponent<
       )
 
       const restProps: Record<string, any> = {
-        ...omit(props, [
+        ...omit(rawProps, [
           'prefixCls',
           'range',
           'rootClass',
