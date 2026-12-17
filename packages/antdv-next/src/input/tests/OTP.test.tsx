@@ -1,3 +1,4 @@
+import type { OTPRef } from '..'
 import { describe, expect, it, vi } from 'vitest'
 import { h, nextTick, ref } from 'vue'
 import Input from '..'
@@ -176,7 +177,7 @@ describe('otp', () => {
   it('should support separator as function', () => {
     const wrapper = mount(OTP, {
       props: {
-        separator: ({ index }: { index: number }) => (index === 1 ? '-' : ''),
+        separator: (index: number) => (index === 1 ? '-' : ''),
         length: 4,
       },
     })
@@ -187,7 +188,7 @@ describe('otp', () => {
   it('renders separator when separator returns numeric zero', () => {
     const wrapper = mount(OTP, {
       props: {
-        separator: ({ index }: { index: number }) => index,
+        separator: (index: number) => index,
         length: 4,
       },
     })
@@ -517,5 +518,49 @@ describe('otp a11y', () => {
       expect(getText(wrapper)).toBe('')
       expect(onInput).not.toHaveBeenCalled()
     })
+  })
+
+  it('should support OTP nativeElement ref', async () => {
+    const otpRef = ref<OTPRef>()
+    const wrapper = mount(() => (
+      <OTP ref={otpRef} />
+    ))
+    await nextTick()
+
+    expect(otpRef.value?.nativeElement).toBeInstanceOf(HTMLDivElement)
+    expect(otpRef.value!.nativeElement).toBe(wrapper.find('.ant-otp').element)
+    wrapper.unmount()
+  })
+
+  it('should support OTP focus ref to focus first input', async () => {
+    const otpRef = ref<OTPRef>()
+    const wrapper = mount(() => (
+      <OTP ref={otpRef} length={4} />
+    ), { attachTo: document.body })
+    await nextTick()
+
+    const inputs = wrapper.findAll('input')
+    otpRef.value!.focus()
+    await nextTick()
+    expect(document.activeElement).toBe(inputs[0]!.element)
+    wrapper.unmount()
+  })
+
+  it('should support OTP blur ref to blur all inputs', async () => {
+    const otpRef = ref<OTPRef>()
+    const wrapper = mount(() => (
+      <OTP ref={otpRef} length={4} />
+    ), { attachTo: document.body })
+    await nextTick()
+
+    const inputs = wrapper.findAll('input')
+    otpRef.value!.focus()
+    await nextTick()
+    expect(document.activeElement).toBe(inputs[0]!.element)
+
+    otpRef.value!.blur()
+    await nextTick()
+    expect(document.activeElement).not.toBe(inputs[0]!.element)
+    wrapper.unmount()
   })
 })
