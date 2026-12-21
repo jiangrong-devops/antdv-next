@@ -165,6 +165,7 @@ Supports all slots of `Input`.
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
+| autoComplete | The autocomplete attribute for input elements, e.g. `one-time-code` for OTP autofill | string | - | 1.9.0 | × |
 | classes | Customize class for each semantic structure inside the component. Supports object or function. | Record&lt;[SemanticDOM](#semantic-otp), string&gt; \| (info: &#123; props &#125;) =&gt; Record&lt;[SemanticDOM](#semantic-otp), string&gt; | - | - | ✓ |
 | defaultValue | Default value | string | - | - | × |
 | disabled | Whether the input is disabled | boolean | false | - | × |
@@ -175,6 +176,7 @@ Supports all slots of `Input`.
 | length | The number of input elements | number | 6 | - | × |
 | status | Set validation status | 'error' \| 'warning' | - | - | × |
 | size | The size of the input box | `small` \| `medium` \| `large` | `medium` | - | × |
+| type | The type of input, see: [MDN](https://developer.mozilla.org/docs/Web/HTML/Element/input#Form_%3Cinput%3E_types). Defaults to `password` when `mask` is set | string | `text` | - | × |
 | variant | Variants of Input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | - | ✓ |
 | value | The input content value | string | - | - | × |
 

@@ -26,6 +26,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*cFsBQLA0b7UAAA
   <demo src="./demo/nav.vue">导航步骤</demo>
   <demo src="./demo/inline.vue">内联步骤</demo>
   <demo src="./demo/inline-variant.vue">内联样式组合</demo>
+  <demo src="./demo/filled-icon.vue" debug>填充样式下的自定义图标</demo>
   <demo src="./demo/style-class.vue">自定义语义结构的样式和类</demo>
 </demo-group>
 
@@ -80,6 +81,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*cFsBQLA0b7UAAA
 | content | 步骤的详情描述，可选 | VueNode | - | - |
 | disabled | 禁用点击 | boolean | false | - |
 | icon | 步骤图标的类型，可选 | VueNode | - | - |
+| onClick | 点击步骤时的回调 | (e: MouseEvent) =&gt; void | - | - |
 | status | 指定状态。当不配置该属性时，会使用 Steps 的 `current` 来自动指定状态。可选：`wait` `process` `finish` `error` | `wait` \| `process` \| `finish` \| `error` | `wait` | - |
 | subTitle | 子标题 | VueNode | - | - |
 | title | 标题 | VueNode | - | - |

@@ -9,7 +9,7 @@ import useLocale from '../../locale/useLocale'
 import extendsObject from '../extendsObject'
 import isNonNullable from '../isNonNullable'
 import { getSlotPropsFnRun } from '../tools'
-import { getVNode } from '../vueNode'
+import { getVNode, reusableNode } from '../vueNode'
 
 interface DataAttributes {
   [key: `data-${string}`]: string
@@ -126,7 +126,8 @@ export default function useClosable(
       return extendsObject(mergedFallbackCloseCollection.value, contextCloseConfig.value)
     }
     // ============= Fallback Default ==============
-    return !mergedFallbackCloseCollection.value.closable ? false : mergedFallbackCloseCollection.value
+    // Check the source first, the merged one creates the default icon
+    return !fallbackCloseCollection.value.closable ? false : mergedFallbackCloseCollection.value
   })
 
   // Calculate the final closeIcon
@@ -158,7 +159,7 @@ export default function useClosable(
           })
         : (<span aria-label={contextLocale?.value?.close} {...ariaOrDataProps}>{mergedCloseIcon}</span>)
     }
-    return [true, mergedCloseIcon, closeBtnIsDisabled.value, {
+    return [true, reusableNode(mergedCloseIcon), closeBtnIsDisabled.value, {
       'aria-label': contextLocale?.value?.close ?? defaultLocale.global?.close,
       ...ariaOrDataProps,
     }] as const

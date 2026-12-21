@@ -17,6 +17,7 @@ import useAllowClear, { useAllowClearLabel } from '../_util/hooks/useAllowClear'
 import { useTrackedSlots } from '../_util/hooks/useTrackedSlots'
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils'
 import { getSlotPropsFnRun, toPropsRefs } from '../_util/tools'
+import { cloneIfVNode } from '../_util/vueNode'
 import { devUseWarning, isDev } from '../_util/warning'
 import { useComponentBaseConfig } from '../config-provider/context'
 import { useDisabledContext } from '../config-provider/DisabledContext.tsx'
@@ -69,7 +70,7 @@ export interface InputNumberStepContext {
 
 export interface InputNumberProps
   extends ComponentBaseProps,
-  Omit<VcInputNumberProps, 'class' | 'controls' | 'className' | 'style' | 'prefixCls' | 'classNames' | 'styles' | 'prefix' | 'suffix' | 'onChange' | 'onClick' | 'onInput' | 'onBeforeInput' | 'onBlur' | 'onCompositionEnd' | 'onCompositionStart' | 'onKeyDown' | 'onKeyUp' | 'onMouseDown' | 'onMouseEnter' | 'onPressEnter' | 'onMouseUp' | 'onMouseMove' | 'onFocus' | 'onStep'>,
+  Omit<VcInputNumberProps, 'class' | 'controls' | 'className' | 'style' | 'prefixCls' | 'classNames' | 'styles' | 'prefix' | 'suffix' | 'onChange' | 'onClick' | 'onInput' | 'onBeforeInput' | 'onBlur' | 'onCompositionEnd' | 'onCompositionStart' | 'onKeyDown' | 'onKeyUp' | 'onMouseDown' | 'onMouseEnter' | 'onMouseLeave' | 'onMouseOut' | 'onPressEnter' | 'onMouseUp' | 'onMouseMove' | 'onFocus' | 'onStep' | 'onClear'>,
   /* @vue-ignore */
   InputNumberEmitsProps {
   size?: SizeType
@@ -180,6 +181,20 @@ const omitKeys: (keyof InputNumberProps)[] = [
   'value',
   'defaultValue',
   'onChange',
+]
+
+const vcEventKeys = [
+  'onMouseDown',
+  'onMouseUp',
+  'onMouseLeave',
+  'onMouseMove',
+  'onMouseEnter',
+  'onMouseOut',
+  'onKeyDown',
+  'onKeyUp',
+  'onCompositionStart',
+  'onCompositionEnd',
+  'onBeforeInput',
 ]
 
 const InputNumber = defineComponent<
@@ -383,6 +398,7 @@ const InputNumber = defineComponent<
     return () => {
       const rawProps = toRaw(props)
       const { restAttrs } = getAttrStyleAndClass(attrs)
+      const vcAttrs = omit(restAttrs, vcEventKeys)
       const restProps = omit(rawProps, omitKeys)
       const { min, max, step } = rawProps
       const prefixNode = getSlotPropsFnRun(slots, props, 'prefix')
@@ -410,7 +426,7 @@ const InputNumber = defineComponent<
         : allowClear
       const renderInputNode = () => (
         <VcInputNumber
-          {...restAttrs}
+          {...vcAttrs}
           {...restProps}
           keyboard={props.keyboard}
           value={props.value}
@@ -423,8 +439,8 @@ const InputNumber = defineComponent<
           styles={mergedStyles.value as any}
           disabled={mergedDisabled.value}
           controls={controlsProp.value}
-          upHandler={upIcon.value}
-          downHandler={downIcon.value}
+          upHandler={cloneIfVNode(upIcon.value)}
+          downHandler={cloneIfVNode(downIcon.value)}
           prefix={prefixNode}
           suffix={mergedSuffix}
           allowClear={mergedAllowClear}

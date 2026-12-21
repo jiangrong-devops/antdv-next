@@ -1,7 +1,7 @@
 import type { ColumnsType, FilterDropdownProps } from '../interface'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { h } from 'vue'
-import Table from '..'
+import { defineComponent, h, nextTick, ref, shallowRef, triggerRef } from 'vue'
+import Table, { Column, ColumnGroup } from '..'
 import { mount, waitFakeTimer } from '/@tests/utils'
 
 const data = [
@@ -179,6 +179,43 @@ describe('table filter', () => {
     await wrapper.find('.ant-table-filter-trigger').trigger('click')
     await waitFakeTimer()
     expect(document.querySelectorAll('.ant-dropdown-menu-item-selected')).toHaveLength(2)
+    wrapper.unmount()
+  })
+
+  // https://github.com/ant-design/ant-design/pull/60191
+  it('keeps filtering and sorting when a column with dataIndex 0 moves', async () => {
+    const onChange = vi.fn()
+    const name = {
+      dataIndex: 0,
+      filters: [{ text: 'Starts with J', value: 'J' }],
+      defaultFilteredValue: ['J'],
+      onFilter: (value: any, row: any) => row[0].startsWith(String(value)),
+      sorter: (a: any, b: any) => a[0].localeCompare(b[0]),
+    }
+    const city = { dataIndex: 1 }
+    const wrapper = mount(Table, {
+      props: {
+        dataSource: [
+          ['Jerry', 'Paris'],
+          ['Lucy', 'Tokyo'],
+          ['Jack', 'London'],
+        ],
+        rowKey: (row: any) => row[0],
+        columns: [city, name],
+        pagination: false,
+        onChange,
+      },
+      attachTo: document.body,
+    })
+
+    await wrapper.find('.ant-table-column-sorters').trigger('click')
+    await waitFakeTimer()
+    expect(onChange.mock.calls[0]![1]).toEqual({ 0: ['J'] })
+
+    await wrapper.setProps({ columns: [name, city] })
+    await waitFakeTimer()
+    const names = wrapper.findAll('.ant-table-tbody tr td:first-child').map(td => td.text())
+    expect(names).toEqual(['Jack', 'Jerry'])
     wrapper.unmount()
   })
 
@@ -528,5 +565,76 @@ describe('table filter', () => {
       props: { columns, dataSource: nestedData, pagination: false },
     })
     expect(wrapper.findAll('tbody tr').length).toBeGreaterThanOrEqual(1)
+  })
+
+  describe('columns declared as children', () => {
+    const onFilter = vi.fn((value: any, record: any) => record.name === value)
+    const names = (wrapper: any) => wrapper.findAll('tbody tr').map((row: any) => row.find('td').text())
+    const options = () => [...document.querySelectorAll('.ant-dropdown-menu-item')].map(node => node.textContent)
+
+    const mountTemplate = (state: Record<string, any>) => mount(defineComponent({
+      components: { ATable: Table, ATableColumn: Column, ATableColumnGroup: ColumnGroup },
+      setup: () => ({ data, onFilter, ...state }),
+      template: `
+        <ATable :data-source="data" :pagination="false">
+          <ATableColumnGroup title="Group">
+            <ATableColumn key="name" data-index="name" title="Name" :filters="filters" :filtered-value="filteredValue" :on-filter="onFilter" />
+          </ATableColumnGroup>
+        </ATable>
+      `,
+    } as any), { attachTo: document.body })
+
+    it.each([['shallowRef', shallowRef], ['ref', ref]])('follows arrays of a %s that are changed in place', async (_, createRef) => {
+      const filters = createRef([{ text: 'John', value: 'John' }])
+      const filteredValue = createRef<string[]>(['John'])
+      const wrapper = mountTemplate({ filters, filteredValue })
+      await wrapper.find('.ant-table-filter-trigger').trigger('click')
+      await waitFakeTimer()
+      expect(names(wrapper)).toEqual(['John'])
+      expect(options()).toEqual(['John'])
+
+      filteredValue.value.push('Jim')
+      triggerRef(filteredValue)
+      await nextTick()
+      expect(names(wrapper)).toEqual(['John', 'Jim'])
+
+      filters.value.push({ text: 'Jim', value: 'Jim' })
+      triggerRef(filters)
+      await waitFakeTimer()
+      expect(options()).toEqual(['John', 'Jim'])
+
+      filteredValue.value = [...filteredValue.value, 'Joe']
+      await nextTick()
+      expect(names(wrapper)).toEqual(['John', 'Jim', 'Joe'])
+      wrapper.unmount()
+    })
+
+    it('follows a plain array when the parent re-renders, and keeps equal columns', async () => {
+      const tick = ref(0)
+      const filters = [{ text: 'John', value: 'John' }, { text: 'Jim', value: 'Jim' }]
+      const filteredValue = ['John']
+      const wrapper = mount(() => (
+        <div title={String(tick.value)}>
+          <Table dataSource={data} pagination={false}>
+            <Column key="name" dataIndex="name" title="Name" filters={[...filters]} filteredValue={filteredValue} onFilter={onFilter} />
+          </Table>
+        </div>
+      ), { attachTo: document.body })
+      await wrapper.find('.ant-table-filter-trigger').trigger('click')
+      await waitFakeTimer()
+      expect(names(wrapper)).toEqual(['John'])
+      onFilter.mockClear()
+
+      tick.value += 1
+      await waitFakeTimer()
+      expect(onFilter).not.toHaveBeenCalled()
+      expect(document.querySelector('.ant-dropdown:not(.ant-dropdown-hidden)')).toBeTruthy()
+
+      filteredValue.push('Jim')
+      tick.value += 1
+      await nextTick()
+      expect(names(wrapper)).toEqual(['John', 'Jim'])
+      wrapper.unmount()
+    })
   })
 })
