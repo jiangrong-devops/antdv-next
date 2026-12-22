@@ -130,7 +130,7 @@ export type {
   MentionsStylesType,
 } from './mentions'
 export { default as Menu, MenuDivider, MenuItem, MenuItemGroup, SubMenu } from './menu'
-export type { MenuEmits, MenuInfo, MenuItemGroupProps, MenuItemProps, MenuItemType, MenuProps, MenuRef, MenuSlots, MenuTheme, SelectInfo, SubMenuProps } from './menu'
+export type { MenuEmits, MenuInfo, MenuItemEmits, MenuItemGroupProps, MenuItemProps, MenuItemType, MenuProps, MenuRef, MenuSlots, MenuTheme, SelectInfo, SubMenuEmits, SubMenuProps } from './menu'
 export { default as message, useMessage } from './message'
 export type { ArgsProps as MessageArgsProps } from './message'
 export { default as Modal, useModal } from './modal'
@@ -169,7 +169,24 @@ export type { SegmentedEmits, SegmentedOptions, SegmentedProps, SegmentedSlots }
 export { default as Select, SelectOptGroup, SelectOption } from './select'
 export type { SelectEmits, SelectProps, SelectRef, SelectSlots, SelectValue } from './select'
 export { default as Skeleton, SkeletonAvatar, SkeletonButton, SkeletonImage, SkeletonInput, SkeletonNode } from './skeleton'
-export type { SkeletonProps, SkeletonRef } from './skeleton'
+export type {
+  SkeletonAvatarProps,
+  SkeletonButtonProps,
+  SkeletonClassNamesType,
+  SkeletonImageProps,
+  SkeletonInputProps,
+  SkeletonNodeProps,
+  SkeletonNodeSlots,
+  SkeletonParagraphProps,
+  SkeletonProps,
+  SkeletonRef,
+  SkeletonSemanticClassNames,
+  SkeletonSemanticName,
+  SkeletonSemanticStyles,
+  SkeletonSlots,
+  SkeletonStylesType,
+  SkeletonTitleProps,
+} from './skeleton'
 export { default as Slider } from './slider'
 export type { SliderDynamicProps, SliderEmits, SliderProps, SliderRangeProps, SliderRef, SliderSingleProps } from './slider'
 export { default as Space, SpaceAddon, SpaceCompact } from './space'
@@ -212,7 +229,27 @@ export type {
 export { TabPane, default as Tabs } from './tabs'
 export type { TabPaneProps, TabsEmits, TabsProps, TabsRef, TabsSlots } from './tabs'
 export { CheckableTag, CheckableTagGroup, default as Tag } from './tag'
-export type { CheckableTagGroupRef, CheckableTagProps, TagProps, TagRef, TagSlots } from './tag'
+export type {
+  CheckableTagEmits,
+  CheckableTagEmitsProps,
+  CheckableTagGroupEmits,
+  CheckableTagGroupEmitsProps,
+  CheckableTagGroupProps,
+  CheckableTagGroupRef,
+  CheckableTagOption,
+  CheckableTagProps,
+  CheckableTagSlots,
+  TagClassNamesType,
+  TagEmits,
+  TagEmitsProps,
+  TagProps,
+  TagRef,
+  TagSemanticClassNames,
+  TagSemanticName,
+  TagSemanticStyles,
+  TagSlots,
+  TagStylesType,
+} from './tag'
 export { default as TimePicker, TimeRangePicker } from './time-picker'
 export type {
   TimePickerEmits,
