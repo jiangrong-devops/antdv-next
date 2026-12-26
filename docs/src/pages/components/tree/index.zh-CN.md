@@ -60,7 +60,7 @@ demo:
 | draggable | 设置节点可拖拽，可以通过 `icon: false` 关闭拖拽提示图标 | boolean \| ((node: DataNode) =&gt; boolean) \| &#123; icon?: VueNode \| false, nodeDraggable?: (node: DataNode) =&gt; boolean &#125; | false | - | × |
 | expandedKeys | （受控）展开指定的树节点，支持 `v-model:expanded-keys` | string[] | [] | - | × |
 | fieldNames | 自定义节点 title、key、children 的字段 | object | &#123; title: `title`, key: `key`, children: `children` &#125; | - | × |
-| filterAntTreeNode | 按需筛选树节点（高亮），返回 true | function(node) | - | - | × |
+| filterTreeNode | 按需筛选树节点（高亮），返回 true | function(node) | - | - | × |
 | height | `height` 为正数时，无论 `virtual` 如何设置，均限制树的纵向滚动区域的最大高度。省略 `height` 或将其设为 `0` 时，树的高度随内容增长。 | number | - | - | × |
 | icon | 在标题之前插入自定义图标。需要设置 `showIcon` 为 true | VueNode \| (props) =&gt; VueNode | - | - | × |
 | loadData | 异步加载数据 | function(node) | - | - | × |
@@ -83,11 +83,12 @@ demo:
 | 事件 | 说明 | 类型 | 版本 |
 | --- | --- | --- | --- |
 | check | 点击复选框触发 | function(checkedKeys, e:&#123;checked: boolean, checkedNodes, node, event, halfCheckedKeys&#125;) | - |
-| dragEnd | dragend 触发时调用 | function(&#123;event, node&#125;) | - |
-| dragEnter | dragenter 触发时调用 | function(&#123;event, node, expandedKeys&#125;) | - |
-| dragLeave | dragleave 触发时调用 | function(&#123;event, node&#125;) | - |
-| dragOver | dragover 触发时调用 | function(&#123;event, node&#125;) | - |
-| dragStart | 开始拖拽时调用 | function(&#123;event, node&#125;) | - |
+| doubleClick | 双击树节点触发 | function(event, node) | - |
+| dragend | dragend 触发时调用 | function(&#123;event, node&#125;) | - |
+| dragenter | dragenter 触发时调用 | function(&#123;event, node, expandedKeys&#125;) | - |
+| dragleave | dragleave 触发时调用 | function(&#123;event, node&#125;) | - |
+| dragover | dragover 触发时调用 | function(&#123;event, node&#125;) | - |
+| dragstart | 开始拖拽时调用 | function(&#123;event, node&#125;) | - |
 | drop | drop 触发时调用 | function(&#123;event, node, dragNode, dragNodesKeys&#125;) | - |
 | expand | 展开/收起节点时触发 | function(expandedKeys, &#123;expanded: boolean, node&#125;) | - |
 | load | 节点加载完毕时触发 | function(loadedKeys, &#123;event, node&#125;) | - |

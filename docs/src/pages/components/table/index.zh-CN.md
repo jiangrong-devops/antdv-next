@@ -138,13 +138,15 @@ const columns = [
 | showSorterTooltip | 表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性 | boolean \| [Tooltip props](/components/tooltip) & `{target?: 'full-header' \| 'sorter-icon' }` | \{ target: 'full-header' \} | - | × |
 | size | 表格大小 | `large` \| `medium` \| `small` | `large` |  | × |
 | sortDirections | 支持的排序方式，取值为 `ascend` `descend` | Array | \[`ascend`, `descend`] | - | × |
-| sticky | 设置粘性头部和滚动条 | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | - | × |
+| sticky | 设置粘性头部和滚动条 | boolean \| `{offsetHeader?: number, offsetSummary?: number, offsetScroll?: number, getContainer?: () => Window \| HTMLElement}` | - | - | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record\<[SemanticDOM](#semantic-dom), CSSProperties\> \| (info: \{ props \})=> Record\<[SemanticDOM](#semantic-dom), CSSProperties\> | - | - | ✓ |
 | summary | 总结栏，也可以使用 `#summary` 插槽 | VueNode \| function(currentPageData) | - | - | × |
 | tableLayout | 表格元素的 [table-layout](https://developer.mozilla.org/zh-CN/docs/Web/CSS/table-layout) 属性，设为 `fixed` 表示内容不会影响列的布局 | - \| `auto` \| `fixed` | 无<hr />固定表头/列或使用了 `column.ellipsis` 时，默认值为 `fixed` |  | × |
 | title | 表格标题，也可以使用 `#title` 插槽 | VueNode \| function(currentPageData) | - | - | × |
 | dropdownPrefixCls | - | string | - | - | × |
 | virtual | 支持虚拟列表 | boolean | - | - | × |
+| onHeaderRow | 设置头部行属性，返回的对象会合并到对应的 `<tr>` 元素上 | function(columns, index) | - | - | × |
+| onRow | 设置行属性，返回的对象会合并到对应的 `<tr>` 元素上 | function(record, index) | - | - | × |
 
 ### 事件 {#events}
 
@@ -152,22 +154,20 @@ const columns = [
 | --- | --- | --- | --- |
 | change | 分页、排序、筛选变化时触发 | (     pagination: TablePaginationConfig,     filters: Record&lt;string, FilterValue \| null&gt;,     sorter: SorterResult&lt;RecordType&gt; \| SorterResult&lt;RecordType&gt;[],     extra: TableCurrentDataSource&lt;RecordType&gt;,   ) =&gt; void | - |
 | update:expandedRowKeys | - | (keys: readonly Key[]) =&gt; void | - |
-| scroll | 表格是否可滚动，也可以指定滚动区域的宽、高，[配置项](#scroll) | NonNullable&lt;VcTableProps['onScroll']&gt; | - |
+| scroll | 表格内容滚动时触发（虚拟滚动下只有垂直滚动会触发事件） | (event: Event) =&gt; void | - |
 | resizeColumn | 拖动 `resizable` 列调整宽度后触发，每次拖动触发一次；`columnKey` 为记录列宽所用的 key（列的 `key`，未设置时为位置生成的 key） | (width: number, column: ColumnType, columnKey: Key) =&gt; void | 1.5.5 |
-| headerRow | 设置头部行属性 | function(columns, index) | - | - |
-| row | 设置行属性 | function(record, index) | - | - |
 
 <h4>onRow 用法</h4>
 
-适用于 `onRow`、`onHeaderRow`、`column.onCell`、`column.onHeaderCell`。
+适用于 `onRow`、`onHeaderRow`、`column.onCell`、`column.onHeaderCell`。它们是回调属性而不是事件：组件调用后把返回的对象合并到对应的行或单元格元素上，所以按属性写法传入。
 
 ```vue
 <template>
   <a-table
     :columns="columns"
     :data-source="dataSource"
-    @row="onRow"
-    @header-row="onHeaderRow"
+    :on-row="onRow"
+    :on-header-row="onHeaderRow"
   />
 </template>
 

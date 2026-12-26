@@ -137,13 +137,15 @@ Common props ref：[Common props](/docs/vue/common-props)
 | showSorterTooltip | The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object | boolean \| [Tooltip props](/components/tooltip) & `{target?: 'full-header' \| 'sorter-icon' }` | \{ target: 'full-header' \} | - | × |
 | size | Size of table | `large` \| `medium` \| `small` | `large` |  | × |
 | sortDirections | Supported sort way, could be `ascend`, `descend` | Array | \[`ascend`, `descend`] | - | × |
-| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | - | × |
+| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetSummary?: number, offsetScroll?: number, getContainer?: () => Window \| HTMLElement}` | - | - | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record\<[SemanticDOM](#semantic-dom), CSSProperties\> \| (info: \{ props \})=> Record\<[SemanticDOM](#semantic-dom), CSSProperties\> | - | - | ✓ |
 | summary | Summary content renderer. You can also use the `#summary` slot. | VueNode \| function(currentPageData) | - | - | × |
 | tableLayout | The [table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout) attribute of table element | - \| `auto` \| `fixed` | -<hr />`fixed` when header/columns are fixed, or using `column.ellipsis`  |  | × |
 | title | Table title renderer. You can also use the `#title` slot. | VueNode \| function(currentPageData) | - | - | × |
 | dropdownPrefixCls | - | string | - | - | × |
 | virtual | Support virtual list | boolean | - | - | × |
+| onHeaderRow | Set props on per header row, the returned object is merged onto the `<tr>` element | function(columns, index) | - | - | × |
+| onRow | Set props on per row, the returned object is merged onto the `<tr>` element | function(record, index) | - | - | × |
 
 ### Events
 
@@ -151,22 +153,20 @@ Common props ref：[Common props](/docs/vue/common-props)
 | --- | --- | --- | --- |
 | change | Callback executed when pagination, filters or sorter is changed | (     pagination: TablePaginationConfig,     filters: Record&lt;string, FilterValue \| null&gt;,     sorter: SorterResult&lt;RecordType&gt; \| SorterResult&lt;RecordType&gt;[],     extra: TableCurrentDataSource&lt;RecordType&gt;,   ) =&gt; void | - |
 | update:expandedRowKeys | - | (keys: readonly Key[]) =&gt; void | - |
-| scroll | Whether the table can be scrollable, [config](#scroll) | NonNullable&lt;VcTableProps['onScroll']&gt; | - |
+| scroll | Triggered when the table body is scrolled. Note that only vertical scrolling will trigger the event when `virtual` | (event: Event) =&gt; void | - |
 | resizeColumn | Fired once per drag after a `resizable` column is resized; `columnKey` is the key the width is tracked by (the column `key`, or a positional key when unset) | (width: number, column: ColumnType, columnKey: Key) =&gt; void | 1.5.5 |
-| headerRow | Set props on per header row | function(columns, index) | - | - |
-| row | Set props on per row | function(record, index) | - | - |
 
 <h4>onRow Usage</h4>
 
-This applies to `onRow`, `onHeaderRow`, `column.onCell`, and `column.onHeaderCell`.
+This applies to `onRow`, `onHeaderRow`, `column.onCell`, and `column.onHeaderCell`. They are callback props rather than events: the table calls them and merges the returned object onto the corresponding row or cell element, so pass them as props.
 
 ```vue
 <template>
   <a-table
     :columns="columns"
     :data-source="dataSource"
-    @row="onRow"
-    @header-row="onHeaderRow"
+    :on-row="onRow"
+    :on-header-row="onHeaderRow"
   />
 </template>
 

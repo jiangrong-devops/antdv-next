@@ -59,7 +59,7 @@ Common props ref：[Common props](/docs/vue/common-props)
 | draggable | Specifies whether this Tree or the node is draggable. Use `icon: false` to disable drag handler icon | boolean \| ((node: DataNode) =&gt; boolean) \| &#123; icon?: VueNode \| false, nodeDraggable?: (node: DataNode) =&gt; boolean &#125; | false | - | × |
 | expandedKeys | (Controlled) Specifies the keys of the expanded treeNodes, support `v-model:expanded-keys` | string[] | [] | - | × |
 | fieldNames | Customize node title, key, children field name | object | &#123; title: `title`, key: `key`, children: `children` &#125; | - | × |
-| filterAntTreeNode | Defines a function to filter (highlight) treeNodes. When the function returns `true`, the corresponding treeNode will be highlighted | function(node) | - | - | × |
+| filterTreeNode | Defines a function to filter (highlight) treeNodes. When the function returns `true`, the corresponding treeNode will be highlighted | function(node) | - | - | × |
 | height | A positive value sets the maximum height of the Tree's vertical scroll area with either `virtual` setting. The Tree grows with its content when `height` is omitted or `0`. | number | - | - | × |
 | icon | Insert a custom icon before the title. Need to set `showIcon` to true | VueNode \| (props) =&gt; VueNode | - | - | × |
 | loadData | Load data asynchronously | function(node) | - | - | × |
@@ -82,11 +82,12 @@ Common props ref：[Common props](/docs/vue/common-props)
 | Event | Description | Type | Version |
 | --- | --- | --- | --- |
 | check | Callback function for when the onCheck event occurs | function(checkedKeys, e:&#123;checked: boolean, checkedNodes, node, event, halfCheckedKeys&#125;) | - |
-| dragEnd | Callback function for when the onDragEnd event occurs | function(&#123;event, node&#125;) | - |
-| dragEnter | Callback function for when the onDragEnter event occurs | function(&#123;event, node, expandedKeys&#125;) | - |
-| dragLeave | Callback function for when the onDragLeave event occurs | function(&#123;event, node&#125;) | - |
-| dragOver | Callback function for when the onDragOver event occurs | function(&#123;event, node&#125;) | - |
-| dragStart | Callback function for when the onDragStart event occurs | function(&#123;event, node&#125;) | - |
+| doubleClick | Callback function for when the user double clicks a treeNode | function(event, node) | - |
+| dragend | Callback function for when the dragend event occurs | function(&#123;event, node&#125;) | - |
+| dragenter | Callback function for when the dragenter event occurs | function(&#123;event, node, expandedKeys&#125;) | - |
+| dragleave | Callback function for when the dragleave event occurs | function(&#123;event, node&#125;) | - |
+| dragover | Callback function for when the dragover event occurs | function(&#123;event, node&#125;) | - |
+| dragstart | Callback function for when the dragstart event occurs | function(&#123;event, node&#125;) | - |
 | drop | Callback function for when the onDrop event occurs | function(&#123;event, node, dragNode, dragNodesKeys&#125;) | - |
 | expand | Callback function for when a treeNode is expanded or collapsed | function(expandedKeys, &#123;expanded: boolean, node&#125;) | - |
 | load | Callback function for when a treeNode is loaded | function(loadedKeys, &#123;event, node&#125;) | - |
