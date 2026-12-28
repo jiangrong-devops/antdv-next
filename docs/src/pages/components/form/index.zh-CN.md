@@ -132,9 +132,9 @@ const formRef = ref<FormInstance>()
 | isFieldValidating | 检查单个字段是否处于校验中 | (name: NamePath) =&gt; boolean | - |
 | resetFields | 重置字段值、状态和校验结果；不传时重置全部字段 | (nameList?: NamePath[]) =&gt; void | - |
 | clearValidate | 清空字段校验结果，不修改字段值 | (nameList?: NamePath[]) =&gt; void | - |
-| setFields | 直接设置字段状态和字段值，可手动写入 `errors`、`warnings`、`touched` 等 | (data: FieldData[]) =&gt; void | - |
-| setFieldValue | 设置单个字段值 | (name: NamePath, value: any) =&gt; void | - |
-| setFieldsValue | 批量设置多个字段值 | (values: Record&lt;string, any&gt;) =&gt; void | - |
+| setFields | 直接设置字段状态和字段值，可手动写入 `errors`、`warnings`、`touched` 等，不触发校验。未传入的 `errors` 和 `warnings` 会被清空 | (data: FieldData[]) =&gt; void | - |
+| setFieldValue | 设置单个字段值，值有变化时清空校验结果，不触发校验。在控件自身的 `change`、`input`、`blur` 等事件里调用时算作用户输入，仍会校验 | (name: NamePath, value: any) =&gt; void | - |
+| setFieldsValue | 批量设置多个字段值，并清空值有变化的字段的校验结果，不触发校验，适合回填数据。直接修改 `model` 则会触发 `change` 校验 | (values: Record&lt;string, any&gt;) =&gt; void | - |
 | validateFields | 触发字段校验并返回对应字段值 | (nameList?: NamePath[], options?: ValidateOptions) =&gt; Promise&lt;Record&lt;string, any&gt;&gt; | - |
 | validate | `validateFields()` 的别名，用于校验整个表单 | () =&gt; Promise&lt;Record&lt;string, any&gt;&gt; | - |
 | submit | 提交表单，效果等同于触发表单 `submit` | () =&gt; void | - |
@@ -301,6 +301,44 @@ interface Meta {
 const touchedValues = form.getFieldsValue([['username'], ['profile', 'age']], meta => !!meta?.touched)
 const touchedValues2 = form.getFieldsValue({ filter: meta => !!meta?.touched })
 ```
+
+### useInjectFormItemContext {#use-inject-form-item-context}
+
+在自定义表单控件中获取最近的 `FormItem`。控件不必是 `FormItem` 的直接子节点，也可以通过 `Form.useInjectFormItemContext` 调用。
+
+```vue
+<script setup lang="ts">
+import { useInjectFormItemContext } from 'antdv-next'
+
+defineProps<{ value?: string }>()
+const emit = defineEmits<{ 'update:value': [value: string] }>()
+
+const { id, onFieldBlur } = useInjectFormItemContext()
+</script>
+
+<template>
+  <span class="custom-control">
+    <input
+      :id="id"
+      :value="value"
+      @input="emit('update:value', ($event.target as HTMLInputElement).value)"
+      @blur="onFieldBlur"
+    >
+  </span>
+</template>
+```
+
+| 参数 | 说明 | 类型 |
+| --- | --- | --- |
+| id | `FormItem` 生成的字段 `id`。请绑定到控件内可聚焦的元素上，点击标签时会聚焦该元素 | ComputedRef&lt;string \| undefined&gt; |
+| onFieldChange | 标记字段为已操作，并触发 `change` 校验 | () =&gt; void |
+| onFieldBlur | 标记字段为已操作，并触发 `blur` 校验 | (event?: FocusEvent) =&gt; void |
+| onFieldFocus | 标记字段为已操作，并触发 `focus` 校验 | () =&gt; void |
+| clearValidate | 清空校验结果，不修改字段值 | () =&gt; void |
+
+- 通过 `v-model:value` 更新字段值时会自动触发 `change` 校验，不需要再调用 `onFieldChange`，否则校验规则会多执行一次。只有原地修改对象或数组时才需要调用。
+- 一个 `FormItem` 只对应一个自定义控件。调用后，控件内部的组件不再关联到该 `FormItem`。
+- 在 `FormItem` 外使用时，`id` 为 `undefined`，调用各方法不会有任何效果。
 
 ## 语义化 DOM {#semantic-dom}
 

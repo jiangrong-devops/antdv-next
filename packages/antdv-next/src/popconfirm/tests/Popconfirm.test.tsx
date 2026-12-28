@@ -165,6 +165,23 @@ describe('popconfirm', () => {
     wrapper.unmount()
   })
 
+  // https://github.com/ant-design/ant-design/blob/master/components/popconfirm/__tests__/index.test.tsx
+  it('okText & cancelText could be empty', async () => {
+    const wrapper = mount(Popconfirm, {
+      props: { title: '', okText: '', cancelText: '', open: true },
+      slots: {
+        default: () => <span />,
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+    await nextTick()
+    const buttons = document.querySelectorAll('.ant-popconfirm-buttons .ant-btn')
+    expect(buttons[0]?.textContent).toBe('Cancel')
+    expect(buttons[1]?.textContent).toBe('OK')
+    wrapper.unmount()
+  })
+
   it('hides cancel button when showCancel is false', async () => {
     const wrapper = mount(Popconfirm, {
       props: { title: 'Sure?', showCancel: false },
@@ -273,6 +290,43 @@ describe('popconfirm', () => {
     await nextTick()
     expect(onCancel).toHaveBeenCalled()
     wrapper.unmount()
+  })
+
+  // https://github.com/ant-design/ant-design/pull/59440
+  it('should trigger popupClick once per click on the whole popup container', async () => {
+    const onPopupClick = vi.fn()
+    const wrapper = mount(Popconfirm, {
+      props: { title: <div class="bamboo" /> },
+      attrs: { onPopupClick },
+      slots: {
+        default: () => <button>Del</button>,
+      },
+      attachTo: document.body,
+    })
+    await wrapper.find('button').trigger('click')
+    await nextTick()
+    await nextTick()
+    document.querySelector<HTMLElement>('.bamboo')!.click()
+    expect(onPopupClick).toHaveBeenCalledTimes(1)
+    document.querySelector<HTMLElement>('.ant-popover-container')!.click()
+    expect(onPopupClick).toHaveBeenCalledTimes(2)
+    document.querySelector<HTMLElement>('.ant-popover-arrow')!.click()
+    expect(onPopupClick).toHaveBeenCalledTimes(3)
+    wrapper.unmount()
+    document.body.innerHTML = ''
+  })
+
+  it('should trigger popupClick in PurePanel', () => {
+    const onPopupClick = vi.fn()
+    const PurePanel = (Popconfirm as any)._InternalPanelDoNotUseOrYouWillBeFired
+    const wrapper = mount(PurePanel, {
+      props: { title: 'test', onPopupClick },
+      attachTo: document.body,
+    })
+    document.querySelector<HTMLElement>('.ant-popconfirm-title')!.click()
+    expect(onPopupClick).toHaveBeenCalledTimes(1)
+    wrapper.unmount()
+    document.body.innerHTML = ''
   })
 
   // ========================= Disabled =========================
