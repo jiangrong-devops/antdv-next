@@ -431,6 +431,32 @@ describe('timeline', () => {
       expect(wrapper.find('.custom-dot').exists()).toBe(true)
     })
 
+    // https://github.com/ant-design/ant-design/pull/60335
+    it.each([
+      ['start', 'start'],
+      ['end', 'end'],
+      ['alternate', 'end'],
+    ] as const)('should place the pending item by mode %s', (mode, placement) => {
+      const wrapper = mount(() => (
+        <Timeline
+          mode={mode}
+          pending="Loading..."
+          items={[{ content: 'foo' }, { content: 'bar' }, { content: 'baz' }]}
+        />
+      ))
+      const pendingItem = wrapper.findAll('li.ant-timeline-item')[3]!
+      expect(pendingItem.text()).toContain('Loading...')
+      expect(pendingItem.classes()).toContain(`ant-timeline-item-placement-${placement}`)
+    })
+
+    it('should hide the loading icon when pendingDot is false', () => {
+      const wrapper = mount(() => (
+        <Timeline pending="Loading..." pendingDot={false} items={[{ content: 'foo' }]} />
+      ))
+      expect(wrapper.findAll('li.ant-timeline-item')).toHaveLength(2)
+      expect(wrapper.find('.anticon-loading').exists()).toBe(false)
+    })
+
     it('should not render pendingDot when pending is falsy', () => {
       const wrapper = mount(() => (
         <Timeline
@@ -673,6 +699,27 @@ describe('timeline', () => {
       const style = wrapper.find('.ant-timeline').attributes('style') || ''
       expect(style).toContain('background-color: rgb(0, 0, 255)')
       expect(style).toContain('color: rgb(255, 0, 0)')
+    })
+
+    it('should follow a changing prefixCls in the item css variables', async () => {
+      const prefixCls = ref('ant')
+      const wrapper = mount(() => (
+        <ConfigProvider prefixCls={prefixCls.value}>
+          <Timeline titleSpan={8} items={[{ content: 'item', color: 'rgb(255, 0, 0)' }]} />
+        </ConfigProvider>
+      ))
+      expect(wrapper.find('.ant-timeline').attributes('style')).toContain('--ant-timeline-head-span')
+
+      prefixCls.value = 'my'
+      await nextTick()
+
+      const rootStyle = wrapper.find('.my-timeline').attributes('style') || ''
+      expect(rootStyle).toContain('--my-timeline-head-span')
+      expect(rootStyle).not.toContain('--ant-timeline-head-span')
+
+      const itemStyle = wrapper.find('.my-timeline-item').attributes('style') || ''
+      expect(itemStyle).toContain('--my-cmp-steps-item-icon-dot-color')
+      expect(itemStyle).not.toContain('--ant-cmp-steps-item-icon-dot-color')
     })
   })
 
